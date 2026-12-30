@@ -1,0 +1,122 @@
+@font-face{font-family:Goudy;font-display:swap;src:url(../fonts/sorts-mill-goudy-latin-400-normal.woff2)}
+@font-face{font-family:Goudy;font-style:italic;font-display:swap;src:url(../fonts/sorts-mill-goudy-latin-400-italic.woff2)}
+@font-face{font-family:Grotesk;font-display:swap;src:url(../fonts/schibsted-grotesk-latin-400-normal.woff2)}
+/* the paper is the paper of his covers; the red is the thread on his shirt */
+:root{--paper:#ede9de;--ink:#201f1c;--red:#8c3f34;--night:#15191c;--bone:#ece7da;--g:clamp(20px,2.6vw,44px);color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{font:400 21px/1.42 Goudy,Georgia,serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,video{display:block;width:100%;height:auto}a{color:inherit;text-decoration:none}ol,ul{list-style:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2{font-weight:400;font-size:inherit}
+:focus-visible{outline:1.5px solid currentColor;outline-offset:4px}
+@media(hover:hover){a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:var(--g);top:-60px;z-index:9;background:var(--paper);padding:8px 14px}.skip:focus{top:12px}
+.sig svg{display:block;width:100%;height:auto;fill:currentColor;overflow:visible}
+nav,.play,#bar,time,.dir h2,.cr,ol span{font:400 14px/1.5 Grotesk,"Helvetica Neue",Arial,sans-serif}
+
+/* I. the cover */
+#cover{position:relative;height:100vh;height:100svh;min-height:330px;overflow:hidden;color:var(--bone);background:#7d8f99}
+#cover>img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 92%}
+#cover nav{color:var(--ink);position:absolute;right:var(--g);top:calc(var(--g) - 8px);display:flex;gap:26px}#cover nav a{padding:8px 0}
+#cover h1{position:absolute;left:45.5vw;top:15vh;width:clamp(230px,25vw,480px)}
+.play{display:inline-flex;align-items:center;gap:11px;padding:10px 0}.ic{display:block;width:11px;height:11px;fill:currentColor}.pa{display:none}.on .pa{display:inline}.on .pl{display:none}
+#cover .play{position:absolute;left:30vw;bottom:calc(var(--g) - 10px);color:var(--ink)}
+
+/* II. the inside sleeve */
+#sleeve{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(100vh,56vw));background:var(--red);color:var(--bone)}#sleeve .ph{height:100vh;height:100svh;min-height:330px;overflow:hidden}#sleeve img{position:relative;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+#sleeve .in{display:flex;flex-direction:column;padding:clamp(28px,3.4vw,60px) 4vw calc(var(--g) + 44px) var(--g)}#sleeve .say{margin:0;font-size:clamp(34px,min(5.45vw,11.4vh),160px);line-height:1;letter-spacing:-.018em;white-space:nowrap;text-indent:-.4em;padding-left:.4em}
+#sleeve .nt{margin-top:auto;padding-top:32px;font:400 clamp(15px,1.12vw,24px)/1.65 Grotesk,"Helvetica Neue",Arial,sans-serif}#sleeve .nt a{display:inline-block;padding:8px 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+
+/* III. the record: the ten songs over the sea at night; the song under the pointer stays lit, the others step back */
+#record{position:relative;display:flex;align-items:center;min-height:100vh;min-height:100svh;padding:24px var(--g) 74px;background:var(--night);color:var(--bone);overflow:hidden}#record video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#record ol{position:relative;width:100%;font-size:clamp(28px,min(5vw,7.3vh),112px);line-height:1.12;letter-spacing:-.018em}#record li a{display:flex;justify-content:space-between;align-items:baseline;gap:1em;transition:opacity .5s}#record b{font-weight:400}#record li span{font-size:clamp(16px,1.15vw,24px);letter-spacing:0}
+@media(hover:hover){#record a:hover{text-decoration:none}#record ol:hover a{opacity:.34}#record ol a:hover{opacity:1}}#record ol:focus-within:not(:hover) a:not(:focus-visible){opacity:.34}
+
+/* IV. the singles, next to each other */
+#singles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.25vw,24px);padding:15vh var(--g);background:var(--night);color:var(--bone)}#singles img{width:100%;margin-bottom:16px}#singles b,#singles small{display:block}#singles b{font-weight:400;font-size:clamp(17px,1.32vw,25px);line-height:1.25}#singles small{font:400 14px/1.6 Grotesk,"Helvetica Neue",Arial,sans-serif;opacity:.72}
+
+/* two pages in one document, so the song keeps playing from one to the other */
+[data-view=home] #shop,[data-view=shop] #home{display:none}
+
+/* V. the disc. The red is the red of the print on his shirts */
+:root{--print:#cf322c;--cream:#fff6dc;--v:1vh;--sun:#f3e3a7}
+.go{display:inline-block;background:var(--sun);color:var(--ink);font:400 16px/1.2 Grotesk,"Helvetica Neue",Arial,sans-serif;padding:15px 22px 16px}@media(hover:hover){.go:hover{background:var(--ink);color:var(--sun);text-decoration:none}}
+.pile{position:relative}.pile img,.im img{position:absolute;height:auto;filter:drop-shadow(0 14px 22px #2a07053d) drop-shadow(0 2px 3px #2a070526)}
+#disc{position:relative;display:flex;justify-content:flex-end;align-items:flex-end;min-height:100vh;min-height:100svh;overflow:hidden;background:#d1cdc4}
+#disc .wide{position:absolute;left:0;top:calc(50% - 25px);width:min(136vw,250vh);max-width:none;transform:translateY(-51.5%)}
+#disc .tx{position:relative;width:28vw;padding:0 var(--g) calc(var(--g) + 50px) 0}#disc h2{font-size:clamp(30px,min(3.6vw,6.6vh),72px);line-height:1.04;letter-spacing:-.012em}
+#disc b{display:block;font:400 clamp(58px,min(7vw,13vh),130px)/1 Goudy,serif;letter-spacing:-.03em;margin:.12em 0 .1em -.02em}#disc p{font:400 16px/1.4 Grotesk,"Helvetica Neue",Arial,sans-serif;margin-bottom:20px}#disc .go{background:var(--print);color:var(--cream)}@media(hover:hover){#disc .go:hover{background:var(--ink)}}
+
+/* the shop, its own page */
+#shop{background:var(--print)}
+#shop .lead{position:relative;display:grid;grid-template-columns:minmax(0,47fr) minmax(0,53fr);min-height:100vh;min-height:100svh;background:var(--print);color:var(--sun);overflow:hidden}
+#shop header{position:absolute;z-index:3;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:calc(var(--g) - 8px) var(--g) 0}#shop header .sig{box-sizing:content-box;width:clamp(130px,11.5vw,210px);padding:10px 0}#shop header nav{display:flex;gap:26px;color:var(--cream)}#shop header nav a{padding:8px 0}#shop [aria-current]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+#shop .tx{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;padding:calc(var(--g) + clamp(64px,12vh,120px)) 0 calc(var(--g) + 50px) var(--g)}
+#shop h1{font-size:clamp(34px,min(5.45vw,10.4vh),160px);line-height:1;letter-spacing:-.018em;white-space:nowrap;outline:0}
+#shop .pr{display:flex;align-items:baseline;gap:18px;margin:auto 0 clamp(14px,2.2vh,26px) -.2em}#shop .pr b{font:400 clamp(58px,min(7vw,13vh),130px)/1 Goudy,serif;letter-spacing:-.03em}#shop .pr span{color:var(--cream);font:400 16px/1.4 Grotesk,"Helvetica Neue",Arial,sans-serif}
+#shop .lead .tee-front{width:min(88%,calc(var(--v)*92));left:14%;top:calc(var(--v)*11)}#shop .lead .cap{width:min(41%,calc(var(--v)*43));left:3%;bottom:calc(50px + 3vh)}#shop .lead .cdc{width:min(31%,calc(var(--v)*33));right:var(--g);bottom:calc(50px + 7vh)}
+.goods{display:grid;grid-template-columns:1fr 1fr}
+.goods article{position:relative;display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto auto;gap:0 24px;align-items:baseline;min-height:calc(100vh - 50px);min-height:max(calc(100svh - 50px),480px);padding:0 var(--g) var(--g);overflow:hidden;color:var(--ink);isolation:isolate}
+.goods .im{grid-column:1/3;align-self:stretch;position:relative}.goods h2{font:400 clamp(30px,min(3.3vw,6vh),64px)/1.1 Goudy,serif;letter-spacing:-.012em}.goods b{justify-self:end;font:400 clamp(48px,min(5.6vw,10vh),108px)/.9 Goudy,serif;letter-spacing:-.03em;padding-bottom:.12em}.goods p{font:400 16px/1.4 Grotesk,"Helvetica Neue",Arial,sans-serif}.goods .go{justify-self:end}
+#shop-tee{background:#8fa7b0}#shop-long{background:var(--night);color:var(--bone)}#shop-cap{color:var(--bone);background:#777}#shop-cd{background:#e9e4d8}
+.flat .bk{width:min(54%,calc(var(--v)*56));left:4%;top:calc(var(--v)*5)}.flat .fr{width:min(56%,calc(var(--v)*58));right:4%;top:calc(var(--v)*10)}
+/* the merch turns (js/spin.js): a still picture first, then the body that wears it; .flat is for browsers without WebGL */
+.goods .spin{margin:0 calc(var(--g)*-1);container-type:size;--w:.92}#shop-long .spin{--w:.8}#shop-cap .spin{--w:1.42}
+.spin:not(.flat) .bk{display:none}.spin:not(.flat) img{height:min(93cqh,calc(93cqw/var(--w)));width:auto;max-width:none;left:50%;top:50%;transform:translate(-50%,-50%)}.spin.live img{display:none}
+.spin canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;filter:drop-shadow(0 16px 24px #1a0a0638)}.spin .held{cursor:grabbing}.spin canvas:focus-visible{outline-offset:-8px}
+.tip{position:absolute;z-index:1;left:var(--g);top:calc(var(--g) - 6px);font:400 14px/1.5 Grotesk,"Helvetica Neue",Arial,sans-serif;pointer-events:none;transition:opacity .6s}.spin:not(.live) .tip,.used .tip{opacity:0}
+#shop-cap .flat .cap{width:min(70%,calc(var(--v)*66));left:50%;top:50%;transform:translate(-50%,-50%)}
+.goods .bg[src*=palms]{filter:brightness(.5) contrast(1.1)}.goods .bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.how{display:grid;grid-template-columns:1fr 1fr;background:var(--sun);color:var(--ink);font-size:clamp(24px,2.3vw,42px);line-height:1.2;letter-spacing:-.008em}.how p{padding:clamp(40px,6vw,96px) 8vw clamp(40px,6vw,96px) var(--g);text-wrap:pretty}.how a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em;white-space:nowrap}
+
+/* VI. the links, and his name across the whole width */
+#links{display:flex;flex-direction:column;justify-content:space-between;gap:7vh;min-height:100vh;min-height:100svh;padding:clamp(28px,3.4vw,60px) var(--g) var(--g);background:var(--night);color:var(--bone)}
+.dir{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--g);font-size:clamp(19px,1.6vw,28px);line-height:1.3}.dir h2{margin-bottom:12px;opacity:.75}.dir a{display:inline-block;padding:3px 0}
+#links .sig{color:var(--sun)}.cr{margin-top:22px;max-width:74em;opacity:.72;font-size:13px!important}.cr a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+
+/* the player */
+#bar{position:fixed;z-index:8;left:0;right:0;bottom:0;display:flex;align-items:center;gap:16px;min-height:50px;padding:0 var(--g);background:var(--paper);color:var(--ink)}#bar[hidden]{display:none}
+#bar .play{padding:14px 12px 14px 0}#bar .ti{font:19px/1.2 Goudy,serif;white-space:nowrap;padding-top:2px}#bar time{min-width:2.1em}#bar a{white-space:nowrap}
+#again{display:none;font:400 14px/1.5 Grotesk,"Helvetica Neue",Arial,sans-serif;white-space:nowrap;padding:14px 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}.waves #again{display:block}.waves #bar time{display:none}
+#seek{-webkit-appearance:none;appearance:none;flex:1;min-width:40px;height:32px;background:none;cursor:pointer;--p:0%}
+#seek::-webkit-slider-runnable-track{height:1px;background:linear-gradient(90deg,var(--red) var(--p),#201f1c55 var(--p))}#seek::-moz-range-track{height:1px;background:linear-gradient(90deg,var(--red) var(--p),#201f1c55 var(--p))}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:var(--red)}#seek::-moz-range-thumb{width:7px;height:7px;border:0;border-radius:50%;background:var(--red)}
+body.bar #play{visibility:hidden}body.bar #links{padding-bottom:calc(var(--g) + 50px)}
+
+@media(max-width:820px){
+#cover>img{object-position:87% 50%}#cover h1{left:var(--g);top:12svh;width:min(62vw,400px)}#cover nav{left:var(--g);right:auto;gap:22px}#cover .play{left:var(--g);bottom:auto;top:calc(12svh + min(62vw,400px)*.162 + 26px)}
+#sleeve{grid-template-columns:minmax(0,1fr)}#sleeve .ph{order:-1;height:auto;min-height:0;aspect-ratio:1}#sleeve .in{padding:34px var(--g) 40px}#sleeve .say{font-size:clamp(36px,12.4vw,102px)}#sleeve .nt{margin-top:0}
+#record{align-items:stretch;padding:34px var(--g) 84px}#record ol{display:flex;flex-direction:column;justify-content:space-between;gap:10px;font-size:clamp(25px,8.2vw,62px);line-height:1.04}#record li span{font-size:14px}
+#links{min-height:0;gap:44px;padding-top:44px}
+
+#shop header{align-items:center;padding-top:8px}#shop header .sig{width:120px}#shop header nav{gap:18px}#shop header [aria-current]{display:none}
+#shop .lead{grid-template-columns:minmax(0,1fr);justify-items:start;align-content:start;min-height:0;padding:70px var(--g) 44px}#shop .tx{display:contents}#shop h1{order:1;font-size:clamp(36px,12.4vw,102px)}#shop .pile{order:2;width:100%;height:min(96vw,54svh);margin-top:5vw}#shop .pr{order:4;margin-top:10px}#shop .lead .go{order:5}
+#shop .lead .tee-front{width:min(82%,50svh);left:16%;top:0}#shop .lead .cap{width:min(42%,26svh);left:-2%;bottom:2vw}#shop .lead .cdc{width:min(31%,19svh);right:0;bottom:4vw}
+.goods{grid-template-columns:minmax(0,1fr)}.goods article{min-height:0;padding-bottom:28px}#shop-cap .im{height:84vw}.goods .im{height:108vw}.flat .bk{width:60%;top:5vw;left:2%}.flat .fr{width:62%;top:26vw;right:2%}#shop-long .im{height:112vw}#shop-cd{background:#d1cdc4}#shop-cd .bg{height:100vw}#shop-cd .im{height:96vw}.goods h2{font-size:34px}.goods b{font-size:64px}
+.how{grid-template-columns:minmax(0,1fr)}.how p{padding:40px var(--g) 0;font-size:26px}.how p+p{padding:26px var(--g) 48px}
+#singles{grid-template-columns:1fr 1fr;gap:30px 14px;padding:64px var(--g) 72px}#singles a:first-of-type{display:none}
+.dir{grid-template-columns:max-content max-content;gap:30px 8vw;font-size:18px}.dir>div:first-child{grid-row:1/3}
+#bar{gap:12px}#bar a,#bar time+a{display:none}#bar .ti{font-size:17px;overflow:hidden;text-overflow:ellipsis;flex:1 1 auto}#seek{position:absolute;left:0;right:0;top:-16px;width:100%}#bar #seek+time{display:none}}
+@media(min-width:821px) and (max-aspect-ratio:3/2){#disc{min-height:66vw}#disc .wide{top:50%}#disc .tx{padding-bottom:var(--g)}}
+@media(max-width:820px){
+#disc{display:block;min-height:0}#disc .wide{position:static;width:100%;height:min(92vw,72vh);object-fit:cover;object-position:0 52%;transform:none}#disc .tx{width:auto;display:grid;grid-template-columns:1fr auto;gap:0 20px;align-items:baseline;padding:4px var(--g) 36px}#disc h2{font-size:34px}#disc b{font-size:64px;margin:0}#disc p{margin:0}}
+@media(max-height:520px) and (orientation:landscape){:root{--v:5.4px}#shop .lead{min-height:470px}#disc{min-height:440px}}
+@media(min-aspect-ratio:17/10) and (min-width:821px){#cover h1{left:43vw;top:12vh;width:20.5vw}}
+@media(orientation:landscape) and (max-height:480px){#cover>img{object-position:50% 92%}#cover h1{left:30vw;top:13vh;width:20.5vw}#cover nav{left:30vw;right:auto;top:31vh;gap:20px}#cover .play{left:30vw;top:auto;bottom:18px}}
+
+/* the drift: only the photographs move, a little slower than the page; the words keep still.
+   --k is the strength (.16 = 16% slower). Browsers without scroll timelines, and people who ask for less motion, get still pictures */
+:root{--k:.16}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+@keyframes drift{from{translate:0 calc(var(--k)*-100svh)}to{translate:0 calc(var(--k)*100svh)}}
+@keyframes leave{to{translate:0 calc(var(--k)*100svh)}}
+#cover,#sleeve .ph,#record,#disc,#shop-cap{view-timeline:--frame block}
+#cover>img{animation:leave 1s linear both;animation-timeline:--frame;animation-range:exit 0% exit 100%}
+#sleeve img,#record video,#disc .wide,#shop-cap .bg{animation:drift 1s linear both;animation-timeline:--frame;animation-range:cover 0% cover 100%}
+#sleeve img,#record video,#shop-cap .bg{inset:auto;left:0;top:-2%;height:104%}
+@media(min-width:821px) and (max-aspect-ratio:1/1){#disc .wide{animation:none}}
+@media(max-width:820px){#sleeve img{--k:.07;top:-6%;height:112%}#disc .wide{animation:none}#shop-cap .bg{animation:none;top:0;height:100%}}
+}}
+/* the cover while it waits for the one click that lets a browser play sound */
+.hold{overflow:hidden}.hold #cover .play{font:26px/1.1 Goudy,serif;gap:.5em}.hold #cover .ic{width:.55em;height:.55em}
+@media(min-width:821px){.hold #cover .play{font-size:clamp(19px,2.2vw,46px);left:24vw;bottom:22vh}}
