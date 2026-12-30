@@ -9,6 +9,7 @@ To update: replace `index.html` (and any image in `work/`) and commit. Changes g
 - Contrarian is a design collective. Do not call it a studio.
 - Credit the work to the collective: "a member of our collective", or "a Contrarian" in a short credit. Do not name our own people on a page, in a picture, in alt text or in a film. Clients, photographers and other makers keep their names.
 - The contact address on every page is la@apostrophie.org.
+- Cotte D'Armes: Contrarian designed the first website only. The name, the logo and the line in it belong to the house. Say that we followed the line, never that we drew it, and never list branding or a logo as our work there.
 
 ## Previous brands
 
