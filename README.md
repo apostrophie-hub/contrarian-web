@@ -6,12 +6,13 @@ To update: change `index.html` (and any image in `work/`) and commit. Changes go
 
 ## One screen
 
-The home page does not slide. It stays on one screen, and the scroll brings in the next module. About 2,400 small bars, cut at the angle of the mark, never leave the stage. They become the object of each module: a wall, 1/1, arrows, a page, a cube, a billboard, a road, a paper plane, a question mark.
+The home page does not slide. It stays on one screen, and the scroll brings in the next module. About 2,400 small bars, cut at the angle of the mark, never leave the stage. They become the picture of each module: an arena that rises for one thing, a stream that passes one thing that stands still, four objects for the rules, four for the steps, a billboard, a road, a question mark. A picture must explain the words beside it. If it needs an explanation, draw another one.
 
 - `index.html` holds all the words, in normal page order. It works without the motion: with JavaScript off, with "reduce motion" on, or with the "Motion on" switch off, the page is a normal page that slides.
 - `motion/motion.js` is the director. `add(...)` lists the modules in order, and each `beat(...)` is one stop of the scroll: the room color, the look of the bars, and the words that arrive. `tr` is how far the scroll goes to the next stop, in screen heights.
 - One push of the wheel, the trackpad or the finger brings one module, always at the same calm speed. `follow` sets that speed (`LH*1.05` is screen heights a second), `push` counts the pushes. Slower is safer than faster.
-- The work is as large as the screen allows: beside the words on a wide window, over them on a window that is more square and on a phone. Between two projects the picture fills the screen. `work` measures all of this. At most a fifth of a picture is cut, so keep words in a film away from its edges.
+- The work is as large as the screen allows: beside the words on a wide window, over them on a window that is more square and on a phone. `work` measures all of this. The place for a picture is always 16:10 and so is every film and picture of a project, so nothing is cut off. Give a new project 16:10 files, at least 1280 x 800. The film starts when its screen arrives, and the films of the concepts run while their screen is on.
+- One topic is one stop. The four rules share one screen and so do the four steps, so that the work comes early.
 - The normal cursor stays. Nothing follows it, except the picture over the list of the kinds of work.
 - `motion/field.js` draws the bars (WebGL2, no library). Each object is a short function that returns a list of bars. If the browser cannot draw it, the page turns into the normal page.
 - `motion/motion.css`: part 1 is for everybody, part 2 (`.mo`) is for the one screen page only.

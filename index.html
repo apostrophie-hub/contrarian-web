@@ -43,9 +43,9 @@ p{margin:0}a{color:inherit}.mute{color:var(--mute)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="motion/motion.css?v=3">
-<script src="motion/field.js?v=3" defer></script>
-<script src="motion/motion.js?v=3" defer onerror="document.documentElement.classList.remove('mo','opening')"></script>
+<link rel="stylesheet" href="motion/motion.css?v=4">
+<script src="motion/field.js?v=4" defer></script>
+<script src="motion/motion.js?v=4" defer onerror="document.documentElement.classList.remove('mo','opening')"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="grain" viewBox="0 0 144 28">
@@ -299,9 +299,11 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:600
 .pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .pk label{position:relative;display:block;cursor:pointer}
 .pk input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
-.pk span{display:block;border:2px solid #3a3532;padding:14px;min-height:78px;font-weight:600;background:#1b1917}
+.pk label{display:grid}.pk span{display:block;position:relative;border:2px solid #3a3532;padding:14px 14px 14px 46px;min-height:52px;font-weight:600;background:#1b1917;transition:border-color .15s,background .15s}
+/* a box to tick, so a choice never looks like a field to type in */
+.pk span::before{content:"";position:absolute;left:14px;top:15px;width:20px;height:20px;border:2px solid var(--soft);background:no-repeat 50%/14px;box-sizing:border-box}.pk label:hover span{border-color:var(--paper)}.pk label:hover span::before{border-color:var(--paper)}
 .pk small{display:block;font-weight:400;color:var(--soft);margin-top:4px;font-size:14px}
-.pk input:checked+span{border-color:var(--red);background:#2a1510;box-shadow:inset 6px 0 0 var(--red)}
+.pk input:checked+span{border-color:var(--red);background:#2a1510}.pk input:checked+span::before{border-color:var(--red);background-color:var(--red);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7.4 5.6 11 12 3.2' fill='none' stroke='%230f0e0d' stroke-width='2.6'/%3E%3C/svg%3E")}
 .pk input:focus-visible+span{outline:3px solid var(--paper);outline-offset:2px}
 .req{color:var(--red);font-weight:700}
 .out{display:none;border:2px solid var(--red);padding:22px;background:#1b1917;margin-top:28px}
@@ -330,7 +332,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:600
 <div class="two"><label><span>Your email <b class="req" aria-hidden="true">*</b></span><input id="em" name="em" type="email" autocomplete="email" inputmode="email" required></label>
 <label>Current website (if you have one)<input id="ur" name="ur" type="url" inputmode="url" placeholder="https://"></label></div>
 <label class="hp" aria-hidden="true">Company fax<input id="hp" name="company_fax" tabindex="-1" autocomplete="off"></label>
-<fieldset><legend>What do you need first?</legend><div class="pk nd">
+<fieldset><legend>What do you need first? Pick one or more.</legend><div class="pk nd">
 <label><input type="checkbox" name="nd" value="Website"><span>Website</span></label>
 <label><input type="checkbox" name="nd" value="Whole brand"><span>Whole brand</span></label>
 <label><input type="checkbox" name="nd" value="Packaging"><span>Packaging</span></label>
@@ -338,7 +340,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:600
 <label><input type="checkbox" name="nd" value="Store or experience"><span>Store or experience</span></label>
 <label><input type="checkbox" name="nd" value="Something else"><span>Something else</span></label>
 </div></fieldset>
-<fieldset><legend>How far do you want to go?</legend><div class="pk">
+<fieldset><legend>How far do you want to go? Pick one.</legend><div class="pk">
 <label><input type="radio" name="pk" value="Build it: one project, start to launch" checked><span>Build it<small>One project, start to launch</small></span></label>
 <label><input type="radio" name="pk" value="Grow it: launch, then stay on"><span>Grow it<small>Launch, then we stay on</small></span></label>
 <label><input type="radio" name="pk" value="Not sure yet"><span>Not sure yet<small>Help me pick</small></span></label>
@@ -514,7 +516,7 @@ const go=()=>{if(noMotion.matches||card.classList.contains("pic")||touch&&card.c
 /* finished work first, then the film from second zero. On a phone the finished picture holds a beat before the film starts */
 const run=()=>{if(card.classList.contains("pic"))return;const p=v.play();if(p)p.catch(()=>{})};if(!own||!v.paused){run();return}if(v.currentTime)v.currentTime=0;if(touch)wait=setTimeout(run,1300);else run()};
 const run2=()=>{const p=v.play();if(p)p.catch(()=>{})};
-const stop=()=>{clearTimeout(wait);v.pause();v.classList.remove("on")};
+const stop=()=>{clearTimeout(wait);if(card.classList.contains("run"))return;v.pause();v.classList.remove("on")};
 v.addEventListener("playing",()=>v.classList.add("on"));
 /* some films start outside and go in. Once inside they repeat from the door, not from the street */
 if(v.dataset.from)v.addEventListener("ended",()=>{if(!v.classList.contains("on"))return;v.currentTime=+v.dataset.from;run2()});
