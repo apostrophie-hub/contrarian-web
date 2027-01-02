@@ -10,6 +10,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>
+/* motion is on unless the visitor asked for less of it, in the system settings or with the switch in the hero */
+(()=>{const r=document.documentElement,g=(k,s)=>{try{return s.getItem(k)}catch(e){}};
+if(matchMedia("(prefers-reduced-motion: reduce)").matches||g("ct-motion",localStorage)==="off"){r.classList.add("still");return}
+r.classList.add("mo");if(!location.hash&&!location.search&&!g("ct-in",sessionStorage)){r.classList.add("opening");try{sessionStorage.setItem("ct-in","1")}catch(e){}}})()
+</script>
 <style>
 /* VOICE: Trouble. Loud, funny, sure of itself. Picks a fight with templates, never with people.
    IDEA: one of one. A poster that breaks its own rules; RAR faces itself in the name, and the slash bar emblem spells the name in grain
@@ -37,6 +43,9 @@ p{margin:0}a{color:inherit}.mute{color:var(--mute)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="motion/motion.css?v=5">
+<script src="motion/field.js?v=5" defer></script>
+<script src="motion/motion.js?v=5" defer onerror="document.documentElement.classList.remove('mo','opening')"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="grain" viewBox="0 0 144 28">
@@ -90,11 +99,11 @@ nav :focus-visible{outline-color:var(--paper)}
 @media(max-width:820px){.hgrid{grid-template-columns:1fr}}@media(max-width:480px){.top .wd{display:none}}
 @media(max-width:560px){.stats{grid-template-columns:1fr}.stats div+div{padding-left:0;border-left:0;border-top:2px solid var(--ink);margin-top:16px}}
 </style>
-<header class="hero" id="top"><div class="wrap">
-<div class="top"><span class="lab"><svg viewBox="0 0 144 28" class="gr" aria-hidden="true"><use href="#grain"/></svg><span><span class="wd">Contrarian Design · </span>Independent design collective</span></span></div>
+<div class="st" id="top"><header class="hero ch"><div class="wrap">
+<div class="top"><span class="lab"><svg viewBox="0 0 144 28" class="gr" aria-hidden="true"><use href="#grain"/></svg><span><span class="wd">Contrarian Design · </span>Independent design collective</span></span><button type="button" class="mot" id="mot"><i aria-hidden="true"></i><span>Motion on</span></button></div>
 <div class="wm" id="wm" role="group" aria-label="Contrarian wordmark. Rare by design. Each letter flips when you press it."></div>
 <div class="hgrid">
-<h1>Let's make <em>trouble.</em></h1>
+<h1>Let's make <em class="rot">trouble.</em></h1>
 <div><p class="hsub">Most people never start something of their own. You did. Contrarian is a design collective for founders, makers and companies of every size who bet on themselves. We make brands, sites, packaging and stores as bold as that bet.</p>
 <div class="cta"><a class="btn k" href="#brief"><i>→</i>Start your brief</a><a class="btn ghost" href="#work">Cool, but what have you done?</a></div></div>
 </div>
@@ -103,7 +112,7 @@ nav :focus-visible{outline-color:var(--paper)}
 <div><b>0</b><span>Templates. Not now, not ever</span></div>
 <div><b>100%</b><span>Yours: the design, the files, the code</span></div>
 </div>
-</div></header>
+</div></header></div>
 
 <style>
 /* previous brands: one quiet row under the hero. Every logo is one color, and --h sets its height so that all of them carry the same weight */
@@ -115,7 +124,7 @@ nav :focus-visible{outline-color:var(--paper)}
 @media(max-width:900px){.pb{--k:.86px}.pb ul{flex-wrap:wrap;gap:30px 44px}}
 @media(max-width:480px){.pb{--k:.8px}.pb ul{gap:26px 24px}.pb h2{align-items:flex-start}.pb h2 .gr{margin-top:2px}}
 </style>
-<section class="pb" aria-labelledby="pbh"><div class="wrap">
+<div class="st" id="why"><div class="ch ink avg"><section class="pb" aria-labelledby="pbh"><div class="wrap">
 <h2 class="lab" id="pbh"><svg viewBox="0 0 144 28" class="gr" aria-hidden="true"><use href="#grain"/></svg>Previous brands the Contrarian team has worked on</h2>
 <ul>
 <li><img src="brands/makers-mark.svg" alt="Maker's Mark" width="236" height="24" style="--h:24"></li>
@@ -139,17 +148,21 @@ nav :focus-visible{outline-color:var(--paper)}
 @media(max-width:900px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.rules div:nth-child(3){padding-left:0;border-left:0}.rules div:nth-child(n+3){border-top:2px solid #3a3532;margin-top:22px}}
 @media(max-width:520px){.rules{grid-template-columns:1fr}.rules div+div{padding-left:0;border-left:0;border-top:2px solid #3a3532;margin-top:22px}}
 </style>
-<section class="band dark" id="why"><div class="wrap">
+<section class="band dark why"><div class="wrap">
 <div class="sec lab"><span><svg viewBox="0 0 144 28" class="gr" aria-hidden="true" style="color:var(--paper)"><use href="#grain"/></svg>01 / What we believe</span><span>So why you, Contrarian?</span></div>
-<p class="big">Nobody remembers average. We make brands <em>unignorable.</em></p>
-<p class="lede mute">You took the risk. You built the thing. Now it deserves to be seen. We don't break rules for fun. We break them so your brand is brave, bold and impossible to scroll past.</p>
+<p class="big"><span class="a">Nobody remembers average.</span> <span class="b">We make brands <em>unignorable.</em></span></p>
+</div></section></div></div>
+<div class="st"><section class="band dark ch risk"><div class="wrap">
+<p class="lede mute"><span class="a">You took the risk. You built the thing. Now it deserves to be seen.</span> <span class="b">We don't break rules for fun. We break them so your brand is brave, bold and impossible to scroll past.</span></p>
+</div></section></div>
+<div class="st"><section class="band dark ch rulesband"><div class="wrap">
 <div class="rules">
 <div><b class="lab">Rule 01</b><h3>One of one.</h3><p class="mute">No templates. No repeats. Every project starts blank and gets designed around your business.</p></div>
 <div><b class="lab">Rule 02</b><h3>Fast on purpose.</h3><p class="mute">The time goes into design and build, not meetings. No six week discovery phase.</p></div>
 <div><b class="lab">Rule 03</b><h3>No surprises.</h3><p class="mute">The plan, the price and the dates, in writing, before we start.</p></div>
 <div><b class="lab">Rule 04</b><h3>No cut corners.</h3><p class="mute">Square edges, straight answers, and every piece built to do a job: a call, an order, a sale.</p></div>
 </div>
-</div></section>
+</div></section></div>
 
 <style>
 .whead{display:grid;grid-template-columns:1.25fr 1fr;gap:24px 56px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
@@ -179,18 +192,12 @@ a.scr:focus-visible{outline-offset:-4px}
 .next p{color:var(--soft);margin-top:8px}
 .grid>.next{margin-top:0;flex-direction:column;align-items:flex-start;justify-content:center;gap:28px}
 /* filters: each one carries a small map of the wall below, turned on its side. A filled square is a project that has that kind of work in it */
-.fil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--ink);border:2px solid var(--ink)}
-.fil button{display:grid;grid-template-columns:1fr auto;align-items:end;gap:18px 12px;padding:16px 16px 14px;border:0;background:var(--paper);color:var(--ink);text-align:left;cursor:pointer;transition:background .15s,color .15s}
-.fil b{grid-column:1/-1;font:400 clamp(22px,2.3vw,30px)/1 "Anton",sans-serif;text-transform:uppercase;letter-spacing:.005em}
 .maps{display:flex;gap:8px}.maps .map{flex:none}
 .map{display:grid;grid-template-rows:repeat(2,8px);grid-auto-flow:column;grid-auto-columns:8px;gap:3px}
 .map.cw{grid-template-rows:repeat(4,4px);grid-auto-columns:4px;gap:1px}.map.cw i:first-child{grid-row:2}
 .map i{background:var(--line);transition:background .25s}.map i.y{background:var(--ink)}
-.fil small{font:500 13px/1 "JetBrains Mono",monospace;color:var(--mute)}
-.fil button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.fil button[aria-pressed=true] .map i{background:#3a3532}.fil button[aria-pressed=true] .map i.y{background:var(--red)}.fil button[aria-pressed=true] small{color:var(--red)}
-.fil button:focus-visible{outline-offset:-6px}.fil button[aria-pressed=true]:focus-visible{outline-color:var(--paper)}
-@media(hover:hover){.fil button[aria-pressed=false]:hover{background:var(--red)}.fil button[aria-pressed=false]:hover .map i{background:#d93a10}.fil button[aria-pressed=false]:hover .map i.y{background:var(--ink)}.fil button[aria-pressed=false]:hover small{color:var(--ink)}}
+.fil b{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em}.fil button:focus-visible{outline-offset:-6px}.fil button[aria-pressed=true]:focus-visible{outline-color:var(--paper)}
+.fil button[aria-pressed=true] .map i{background:#3a3532}.fil button[aria-pressed=true] .map i.y{background:var(--red)}
 .said{margin:18px 0 clamp(22px,2.4vw,32px);font-size:clamp(17px,1.5vw,19px);text-wrap:pretty}
 .next .back{font:700 16px "Inter Tight",sans-serif;background:none;border:0;border-bottom:3px solid var(--red);color:inherit;padding:8px 0;min-height:44px;cursor:pointer}
 .shot[hidden],.grid[hidden],.con[hidden],.next .back[hidden]{display:none}
@@ -210,18 +217,21 @@ a.scr:focus-visible{outline-offset:-4px}
 .tags button.on{background:var(--ink);color:var(--paper)}
 @media(hover:hover){.tags button:not(.on):hover{background:var(--red)}.tags button:not(.on):hover::before{background:var(--ink)}}
 .next .acts{display:flex;gap:12px 28px;flex-wrap:wrap;align-items:center}.next :focus-visible{outline-color:var(--paper)}
-@media(max-width:900px){.whead{grid-template-columns:1fr}}@media(max-width:760px){.fil{grid-template-columns:repeat(2,minmax(0,1fr))}.fil button{padding:14px 12px 12px;gap:14px 8px}.tags button{min-height:36px}}@media(max-width:350px){.fil button{padding:12px 9px 10px}.fil b{font-size:19px}}@media(max-width:1000px){.mini .cap .lab{grid-column:1/-1;grid-row:auto;padding-top:0}}@media(max-width:680px){.grid{grid-template-columns:1fr}.con{grid-template-columns:repeat(2,minmax(0,1fr))}.hd{grid-column:span var(--p,1)}.mini .cap{padding:10px 11px 12px}}
+@media(max-width:900px){.whead{grid-template-columns:1fr}}@media(max-width:760px){.tags button{min-height:36px}}@media(max-width:1000px){.mini .cap .lab{grid-column:1/-1;grid-row:auto;padding-top:0}}@media(max-width:680px){.grid{grid-template-columns:1fr}.con{grid-template-columns:repeat(2,minmax(0,1fr))}.hd{grid-column:span var(--p,1)}.mini .cap{padding:10px 11px 12px}}
 </style>
-<section class="band" id="work"><div class="wrap">
+<div class="st long" id="work"><section class="band ch"><div class="wrap">
 <div class="sec lab"><span><svg viewBox="0 0 144 28" class="gr" aria-hidden="true"><use href="#grain"/></svg>02 / The work</span><span>Prove it</span></div>
 <div class="whead"><h2>Every project, one of <em>one.</em></h2>
 <p><b>No templates. No repeats.</b>Brands, sites, packaging, stores and campaigns. Each one started as a blank page, and none of them look like the last. Pick the kind of work you came for and the wall turns to show it.</p></div>
 <div class="fil" id="fil" role="group" aria-label="Filter the work"></div>
-<p class="said" id="said" role="status" aria-live="polite"></p>
+<p class="said" id="said" role="status" aria-live="polite" tabindex="-1"></p>
+<div id="wall">
 <div class="grid" id="grid"></div>
 <div class="con" id="con"><div class="hd"><h3>Concepts</h3><p>Nobody asked for these. We made them anyway, to see how far an idea can go.</p></div></div>
 <div class="next"><div><span class="lab" style="color:var(--soft)">No. 017</span><h3>This edition is <em>open.</em></h3><p id="nxp">The next one of one could be yours.</p></div><div class="acts"><a class="btn" id="nxb" href="#brief"><i>→</i>Start your brief</a><button type="button" class="back" id="back" hidden>See all the work</button></div></div>
-</div></section>
+<div class="tune" id="tune" role="group" aria-label="Turn the wall"><button type="button" data-s="-1" aria-label="Previous kind of work">←</button><p aria-hidden="true"><span></span><small></small></p><button type="button" data-s="1" aria-label="Next kind of work">→</button></div>
+</div>
+</div></section></div>
 
 <style>
 .pr{background:var(--red);color:var(--ink);--gb:#fff}
@@ -242,8 +252,7 @@ a.scr:focus-visible{outline-offset:-4px}
 .fine{margin-top:34px;font-size:15px;max-width:52em;font-weight:500}
 @media(max-width:900px){.phead{grid-template-columns:1fr}}@media(max-width:720px){.cards{grid-template-columns:1fr}}
 </style>
-<div id="pricing"></div>
-<section class="band pr" id="ways"><div class="wrap">
+<div class="st" id="ways"><span id="pricing"></span><section class="band pr ch"><div class="wrap">
 <div class="sec lab"><span><svg viewBox="0 0 144 28" class="gr" aria-hidden="true"><use href="#grain"/></svg>03 / Ways to work</span><span>What am I signing up for?</span></div>
 <div class="phead"><h2>How far do you want to <em>go?</em></h2><p>Two ways in. Neither one comes off a shelf. We shape the work around your goal, then put the plan and the price in writing before we start.</p></div>
 <div class="cards">
@@ -257,7 +266,7 @@ a.scr:focus-visible{outline-offset:-4px}
 <a class="btn" href="#brief" data-pkg="grow"><i>→</i>Plan the long run</a></div>
 </div>
 <p class="fine">One piece or all of it together. Need something nobody has a name for yet? Put it in your brief. We like those.</p>
-</div></section>
+</div></section></div>
 
 <style>
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
@@ -267,7 +276,7 @@ a.scr:focus-visible{outline-offset:-4px}
 .step:last-child{border-color:var(--red)}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}}@media(max-width:520px){.steps{grid-template-columns:1fr}}
 </style>
-<section class="band" id="process"><div class="wrap">
+<div class="st" id="process"><section class="band ch"><div class="wrap">
 <div class="sec lab"><span><svg viewBox="0 0 144 28" class="gr" aria-hidden="true"><use href="#grain"/></svg>04 / How it works</span><span>No endless meetings</span></div>
 <h2 style="margin-bottom:clamp(36px,5vw,64px)">I'm sold. What happens <em>next?</em></h2>
 <div class="steps">
@@ -276,11 +285,11 @@ a.scr:focus-visible{outline-offset:-4px}
 <div class="step"><div class="d">03</div><h3>We make trouble</h3><p class="mute">We design it from a blank page, then keep going until it is ready for the world.</p></div>
 <div class="step"><div class="d">04</div><h3>You launch</h3><p class="mute">Your one of one goes live. Then we keep going for as long as you want us in your corner.</p></div>
 </div>
-</div></section>
+</div></section></div>
 
 <style>
 .bgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,80px);align-items:start}
-form{display:grid;gap:18px}
+form{display:grid;gap:18px}form[hidden]{display:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 label{display:grid;gap:8px;font-weight:600;font-size:15px}label[hidden]{display:none}
 input,select,textarea{font:16px "Inter Tight",sans-serif;color:var(--paper);background:#1b1917;border:2px solid #3a3532;padding:14px 16px;min-height:54px;width:100%}
@@ -290,9 +299,11 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:600
 .pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .pk label{position:relative;display:block;cursor:pointer}
 .pk input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
-.pk span{display:block;border:2px solid #3a3532;padding:14px;min-height:78px;font-weight:600;background:#1b1917}
+.pk label{display:grid}.pk span{display:block;position:relative;border:2px solid #3a3532;padding:14px 14px 14px 46px;min-height:52px;font-weight:600;background:#1b1917;transition:border-color .15s,background .15s}
+/* a box to tick, so a choice never looks like a field to type in */
+.pk span::before{content:"";position:absolute;left:14px;top:15px;width:20px;height:20px;border:2px solid var(--soft);background:no-repeat 50%/14px;box-sizing:border-box}.pk label:hover span{border-color:var(--paper)}.pk label:hover span::before{border-color:var(--paper)}
 .pk small{display:block;font-weight:400;color:var(--soft);margin-top:4px;font-size:14px}
-.pk input:checked+span{border-color:var(--red);background:#2a1510;box-shadow:inset 6px 0 0 var(--red)}
+.pk input:checked+span{border-color:var(--red);background:#2a1510}.pk input:checked+span::before{border-color:var(--red);background-color:var(--red);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7.4 5.6 11 12 3.2' fill='none' stroke='%230f0e0d' stroke-width='2.6'/%3E%3C/svg%3E")}
 .pk input:focus-visible+span{outline:3px solid var(--paper);outline-offset:2px}
 .req{color:var(--red);font-weight:700}
 .out{display:none;border:2px solid var(--red);padding:22px;background:#1b1917;margin-top:28px}
@@ -308,7 +319,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:600
 .pk.nd{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .gen{background:var(--red);color:var(--ink);padding:18px 20px}.gen b{display:block;font:400 clamp(28px,3vw,42px)/1 "Anton",sans-serif;text-transform:uppercase;overflow-wrap:anywhere}.gen p{margin:8px 0 0;font-weight:600}.gen a{color:inherit}
 </style>
-<section class="band dark" id="brief"><div class="wrap">
+<div class="st" id="brief"><section class="band dark ch"><div class="wrap">
 <div class="sec lab"><span><svg viewBox="0 0 144 28" class="gr" aria-hidden="true" style="color:var(--paper)"><use href="#grain"/></svg>05 / Start</span><span>Two minutes, tops</span></div>
 <div class="bgrid">
 <div><h2>Start your <em>brief.</em></h2>
@@ -321,7 +332,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:600
 <div class="two"><label><span>Your email <b class="req" aria-hidden="true">*</b></span><input id="em" name="em" type="email" autocomplete="email" inputmode="email" required></label>
 <label>Current website (if you have one)<input id="ur" name="ur" type="url" inputmode="url" placeholder="https://"></label></div>
 <label class="hp" aria-hidden="true">Company fax<input id="hp" name="company_fax" tabindex="-1" autocomplete="off"></label>
-<fieldset><legend>What do you need first?</legend><div class="pk nd">
+<fieldset><legend>What do you need first? Pick one or more.</legend><div class="pk nd">
 <label><input type="checkbox" name="nd" value="Website"><span>Website</span></label>
 <label><input type="checkbox" name="nd" value="Whole brand"><span>Whole brand</span></label>
 <label><input type="checkbox" name="nd" value="Packaging"><span>Packaging</span></label>
@@ -329,7 +340,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:600
 <label><input type="checkbox" name="nd" value="Store or experience"><span>Store or experience</span></label>
 <label><input type="checkbox" name="nd" value="Something else"><span>Something else</span></label>
 </div></fieldset>
-<fieldset><legend>How far do you want to go?</legend><div class="pk">
+<fieldset><legend>How far do you want to go? Pick one.</legend><div class="pk">
 <label><input type="radio" name="pk" value="Build it: one project, start to launch" checked><span>Build it<small>One project, start to launch</small></span></label>
 <label><input type="radio" name="pk" value="Grow it: launch, then stay on"><span>Grow it<small>Launch, then we stay on</small></span></label>
 <label><input type="radio" name="pk" value="Not sure yet"><span>Not sure yet<small>Help me pick</small></span></label>
@@ -351,7 +362,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:600
 <pre id="pv"></pre>
 <div class="acts"><a class="btn" id="ml" href="mailto:la@apostrophie.org"><i>→</i>Open in email</a><button class="sm" type="button" id="cp">Copy brief</button><span class="lab" id="cs"></span></div>
 </div>
-</div></section>
+</div></section></div>
 
 <style>
 .fq{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,80px)}
@@ -363,22 +374,22 @@ details[open] summary::after{transform:rotate(45deg);background:var(--red)}
 details p{padding:0 0 24px;max-width:40em;color:var(--mute)}
 @media(max-width:860px){.fq{grid-template-columns:1fr}}
 </style>
-<section class="band" id="faq"><div class="wrap">
+<div class="st" id="faq"><section class="band ch"><div class="wrap">
 <div class="sec lab"><span><svg viewBox="0 0 144 28" class="gr" aria-hidden="true"><use href="#grain"/></svg>06 / Questions</span><span>I actually want to learn more</span></div>
 <div class="fq"><h2>Before you <em>ask.</em></h2>
 <div>
-<details open><summary>What does one of one mean?</summary><p>Your project is designed from a blank page for your business alone. No templates. No repeats. Nobody else gets your look.</p></details>
-<details><summary>What is a design collective?</summary><p>A small group of people who make things, working under one name. Members of the collective made the work on this page, so we sign it together. You still get one plan, one price and one team from start to finish.</p></details>
-<details><summary>Do you only design websites?</summary><p>No. Brands, sites, packaging, stores and campaigns, one at a time or all together. <a href="#work">Pick a filter and see the work.</a></p></details>
-<details><summary>How long does it take?</summary><p>It depends on what we make together. One piece moves fast. A whole brand takes longer. Your plan has the dates in it before we start.</p></details>
-<details><summary>What do I need to send?</summary><p>Your brief, your logo if you have one, and the words and photos you want us to use. We start when those are in.</p></details>
-<details><summary>Do you use templates?</summary><p>No. Every project starts blank. That's the whole point of the name.</p></details>
-<details><summary>So, what does it cost?</summary><p>It depends on what you need, so we won't post a number that could be wrong for you. Send a brief, we talk, and you get one price in writing before any work starts.</p></details>
-<details><summary>How do I pay?</summary><p>Your plan spells out what is due and when, before anything starts. No surprise invoices.</p></details>
-<details><summary>Can I ask for changes?</summary><p>Yes. Your plan says how many rounds of changes you get before launch. After launch, we can price a one time change or stay on with you.</p></details>
-<details><summary>What do I own?</summary><p>All of it. The design and the files are yours. If we build your site, the code, the domain and the hosting are yours too, in your name. If we stay on after launch, it's because you want us there, not because you're locked in.</p></details>
+<details name="faq" open><summary>What does one of one mean?</summary><p>Your project is designed from a blank page for your business alone. No templates. No repeats. Nobody else gets your look.</p></details>
+<details name="faq"><summary>What is a design collective?</summary><p>A small group of people who make things, working under one name. Members of the collective made the work on this page, so we sign it together. You still get one plan, one price and one team from start to finish.</p></details>
+<details name="faq"><summary>Do you only design websites?</summary><p>No. Brands, sites, packaging, stores and campaigns, one at a time or all together. <a href="#work">Pick a filter and see the work.</a></p></details>
+<details name="faq"><summary>How long does it take?</summary><p>It depends on what we make together. One piece moves fast. A whole brand takes longer. Your plan has the dates in it before we start.</p></details>
+<details name="faq"><summary>What do I need to send?</summary><p>Your brief, your logo if you have one, and the words and photos you want us to use. We start when those are in.</p></details>
+<details name="faq"><summary>Do you use templates?</summary><p>No. Every project starts blank. That's the whole point of the name.</p></details>
+<details name="faq"><summary>So, what does it cost?</summary><p>It depends on what you need, so we won't post a number that could be wrong for you. Send a brief, we talk, and you get one price in writing before any work starts.</p></details>
+<details name="faq"><summary>How do I pay?</summary><p>Your plan spells out what is due and when, before anything starts. No surprise invoices.</p></details>
+<details name="faq"><summary>Can I ask for changes?</summary><p>Yes. Your plan says how many rounds of changes you get before launch. After launch, we can price a one time change or stay on with you.</p></details>
+<details name="faq"><summary>What do I own?</summary><p>All of it. The design and the files are yours. If we build your site, the code, the domain and the hosting are yours too, in your name. If we stay on after launch, it's because you want us there, not because you're locked in.</p></details>
 </div></div>
-</div></section>
+</div></section></div>
 
 <style>
 .end{background:var(--red);color:var(--ink);overflow:hidden;padding:clamp(56px,8vw,120px) 0;--gb:#fff}
@@ -391,12 +402,14 @@ footer{background:var(--ink);color:var(--soft);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px 28px;flex-wrap:wrap;padding:28px var(--pad)}
 footer .mk{color:var(--paper);font-size:24px}
 </style>
-<section class="end" aria-label="Start a project">
+<div class="st" id="end"><section class="end ch" aria-label="Start a project">
 <div class="row" aria-hidden="true"><span>Make trouble.</span><svg viewBox="0 0 144 28" class="gr"><use href="#grain"/></svg><span>One of one.</span><svg viewBox="0 0 144 28" class="gr"><use href="#grain"/></svg><span>Make trouble.</span><svg viewBox="0 0 144 28" class="gr"><use href="#grain"/></svg><span>One of one.</span><svg viewBox="0 0 144 28" class="gr"><use href="#grain"/></svg></div>
+<div class="row row2" aria-hidden="true"><span>One of one.</span><svg viewBox="0 0 144 28" class="gr"><use href="#grain"/></svg><span>Make trouble.</span><svg viewBox="0 0 144 28" class="gr"><use href="#grain"/></svg><span>One of one.</span><svg viewBox="0 0 144 28" class="gr"><use href="#grain"/></svg><span>Make trouble.</span><svg viewBox="0 0 144 28" class="gr"><use href="#grain"/></svg></div>
 <div class="wrap"><p>Your competitors picked a template. You don't have to.</p><a class="btn k" href="#brief"><i>→</i>Start your brief</a></div>
 </section>
+</div>
 <footer><div class="wrap"><a class="mk" href="#top" aria-label="Back to top"><svg viewBox="0 0 144 28" class="gr" aria-hidden="true" style="height:16px;color:var(--paper)"><use href="#grain"/></svg><span>CONT<b>RA<i>R</i></b>IAN</span></a>
-<span>© 2026 Contrarian Design. An Apostrophie company.</span>
+<span>© 2027 Contrarian Design. An Apostrophie company.</span>
 <a href="mailto:la@apostrophie.org">la@apostrophie.org</a></div></footer>
 
 <script>
@@ -408,6 +421,7 @@ wm.innerHTML=L.map((c,i)=>`<button type="button" style="--i:${i}" class="${i>=4&
 const rbd=document.getElementById("rbd"),place=()=>{const b=wm.querySelectorAll("button"),l=b[4].offsetLeft,r=b[6].offsetLeft+b[6].offsetWidth;rbd.style.left=l+"px";rbd.style.width=(r-l)+"px"};
 place();new ResizeObserver(place).observe(wm);document.fonts&&document.fonts.ready.then(place);
 wm.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;b.classList.toggle("f");b.setAttribute("aria-pressed",b.classList.contains("f"))});
+{const b=document.getElementById("mot"),r=document.documentElement;if(!matchMedia("(prefers-reduced-motion: reduce)").matches){b.classList.add("show");if(r.classList.contains("still"))b.lastElementChild.textContent="Motion off";b.addEventListener("click",()=>{try{localStorage.setItem("ct-motion",r.classList.contains("still")?"on":"off")}catch(e){}scrollTo(0,0);location.reload()})}}
 /* the filters: [key, name, what it holds, the brief box it ticks, the line on the open edition]. A project gets a tag only when its page shows that kind of work */
 const F=[
 ["branding","Branding","The name, the mark and the rules that hold it all together.","Whole brand","Your brand could be the next one of one."],
@@ -422,22 +436,22 @@ const W=[
 {no:"018",tags:"editorial",n:"WeTheUrban",k:"Magazine",h:"Write it like millions are reading.",d:"In 2011 it was a Tumblr, a new magazine and a teenager named Willie Greene. A member of our collective wrote some of its first stories. Today it has 6.9 million followers.",go:"See the early years",u:"contrarian.apostrophie.org/work/wetheurban",href:"/work/wetheurban/",own:1,img:"work/wetheurban-film.jpg?v=3",vid:"work/wetheurban.mp4?v=5",fit:1,alt:"The WeTheUrban logo of today: a golden sun on cream, with the name WE THE URBAN under it."},
 {no:"019",tags:"experiential editorial",n:"Nashville Fashion Week",k:"Community event",h:"Music City had the sound. Then it got a runway.",d:"In 2011, volunteers gave Nashville its own fashion week. A member of our collective worked on the content, the live experience and the runway music in its first years.",go:"Play the beat",u:"contrarian.apostrophie.org/work/nashville-fashion-week",href:"/work/nashville-fashion-week/",own:1,img:"work/nashville-fashion-week-film.jpg?v=2",vid:"work/nashville-fashion-week.mp4?v=2",fit:1,alt:"A wide white runway at Nashville Fashion Week 2012, under 2 rows of stage lights. 2 models stand hand in hand at the far end."},
 {no:"002",tags:"site",n:"Cotte D'Armes",k:"Fashion house",h:"The logo came with 1 line. We followed it.",d:"Clarence Ruth named his New York denim house for his parents, who both served. One slanted stroke already ran through the name. We built his first website around it, then got out of the way of the clothes.",go:"Take the line away",u:"contrarian.apostrophie.org/work/cotte-darmes",href:"/work/cotte-darmes/",own:1,img:"work/cottedarmes.jpg?v=7",vid:"work/cottedarmes.mp4?v=9",alt:"A dark studio with a polished black floor. One blade of light leans across it at the angle of the Cotte D'Armes logo, beside a large screen with the original website, a phone as tall as a door, and a white and a black shopping bag",fit:1},
-{no:"011",tags:"packaging branding",n:"Bakkavor",k:"Packaging system",h:"Frozen dinner, meet black tie.",d:"10 minutes at home can still feel like a night out. So while the freezer shouts, our 12 meal concepts wear black, 1 white line and very good manners.",go:"Turn the pack over",u:"contrarian.apostrophie.org/work/bakkavor",href:"/work/bakkavor/",own:1,img:"work/bakkavor.jpg?v=1",vid:"work/bakkavor.mp4?v=1",alt:"Five matte black Gastro Primo ...At Home ready meals, each with a white diagonal line and a different dish: chicken tikka masala in front, then red rice, black rice, potatoes and egg noodles",fit:1},
-{no:"006",tags:"branding site editorial",n:"Garden Park Publishing",k:"Publisher",h:"Leave a light on in every room.",d:"Books for the grandparent who wants bigger print, the kid who wants a pencil and everyone in between. We built 6 imprints, the first 4 books and a website that opens like one.",go:"Open the book",u:"contrarian.apostrophie.org/work/garden-park",href:"/work/garden-park/",own:1,img:"work/gardenpark-film.jpg?v=1",vid:"work/gardenpark.mp4?v=1",pic:{editorial:["garden-park-editorial","The 4 Gospel Series word search books fanned out on linen, with a bookmark for each Gospel, a pencil and a gift tag"]},alt:"The Garden Park Publishing website: a red brick house standing on an open book in a painted rose garden under old oaks, beneath the name Garden Park Publishing and the line Books that bring families together",fit:1},
-{no:"009",tags:"branding site digital campaigns",n:"JOT Social",k:"Growth studio",h:"Hope is a terrible media plan.",d:"Brands buy posts and cross their fingers. JOT Social puts a forecast in writing before they spend a dollar, then ties part of its own fee to the result. We gave that nerve a brand.",go:"Watch the ring fill",u:"contrarian.apostrophie.org/work/jot-social",href:"/work/jot-social/",own:1,img:"work/jotsocial-film.jpg?v=1",vid:"work/jotsocial.mp4?v=2",pic:{site:["jot-social-site","The JOT Social website: You know what social costs. See what it gets you, beside a phone full of goal alerts"],digital:["jot-social-digital","Attention Math, the JOT Social calculator. A sentence with numbers to change, and the views, clicks and orders it takes to hit the goal"],campaigns:["jot-social-campaigns","3 JOT Social posters in blue, pink and black, and a phone with goal alerts"]},alt:"The JOT Social logo on Jot Blue: a lowercase j and t in cream around an o drawn as a goal ring, half pink, with a pink notification badge at the top, beside the word social.",fit:1},
+{no:"011",tags:"packaging branding",n:"Bakkavor",k:"Packaging system",h:"Frozen dinner, meet black tie.",d:"10 minutes at home can still feel like a night out. So while the freezer shouts, our 12 meal concepts wear black, 1 white line and very good manners.",go:"Turn the pack over",u:"contrarian.apostrophie.org/work/bakkavor",href:"/work/bakkavor/",own:1,img:"work/bakkavor.jpg?v=2",vid:"work/bakkavor.mp4?v=2",alt:"Five matte black Gastro Primo ...At Home ready meals, each with a white diagonal line and a different dish: chicken tikka masala in front, then red rice, black rice, potatoes and egg noodles",fit:1},
+{no:"006",tags:"branding site editorial",n:"Garden Park Publishing",k:"Publisher",h:"Leave a light on in every room.",d:"Books for the grandparent who wants bigger print, the kid who wants a pencil and everyone in between. We built 6 imprints, the first 4 books and a website that opens like one.",go:"Open the book",u:"contrarian.apostrophie.org/work/garden-park",href:"/work/garden-park/",own:1,img:"work/gardenpark-film.jpg?v=2",vid:"work/gardenpark.mp4?v=2",pic:{editorial:["garden-park-editorial","The 4 Gospel Series word search books fanned out on linen, with a bookmark for each Gospel, a pencil and a gift tag"]},alt:"The Garden Park Publishing website: a red brick house standing on an open book in a painted rose garden under old oaks, beneath the name Garden Park Publishing and the line Books that bring families together",fit:1},
+{no:"009",tags:"branding site digital campaigns",n:"JOT Social",k:"Growth studio",h:"Hope is a terrible media plan.",d:"Brands buy posts and cross their fingers. JOT Social puts a forecast in writing before they spend a dollar, then ties part of its own fee to the result. We gave that nerve a brand.",go:"Watch the ring fill",u:"contrarian.apostrophie.org/work/jot-social",href:"/work/jot-social/",own:1,img:"work/jotsocial-film.jpg?v=2",vid:"work/jotsocial.mp4?v=2",pic:{site:["jot-social-site","The JOT Social website: You know what social costs. See what it gets you, beside a phone full of goal alerts"],digital:["jot-social-digital","Attention Math, the JOT Social calculator. A sentence with numbers to change, and the views, clicks and orders it takes to hit the goal"],campaigns:["jot-social-campaigns","3 JOT Social posters in blue, pink and black, and a phone with goal alerts"]},alt:"The JOT Social logo on Jot Blue: a lowercase j and t in cream around an o drawn as a goal ring, half pink, with a pink notification badge at the top, beside the word social.",fit:1},
 {no:"010",tags:"experiential",n:"Shellys London",k:"Store of the future",h:"Some shoes deserve a stage.",d:"Shellys London has dressed loud feet since the 1940s. So we drew a store that performs, with 1 pair under glass at the door and a switch that turns the shop into a show. Concept design. Walk in anyway.",go:"Step inside",u:"contrarian.apostrophie.org/work/shellys-london",href:"/work/shellys-london/",own:1,img:"work/shellyslondon.jpg?v=3",vid:"work/shellyslondon.mp4?v=3",from:"2.8",alt:"The Shellys London concept store seen from a wet Carnaby Street at dusk: a glowing sign over an open front, a woman in a coral coat holding up her phone, and inside, a marble shelf wall of platform shoes with one bright orange pair in a glass case",fit:1},
 {no:"008",tags:"branding site digital campaigns",n:"Six Figs",k:"Job board",h:"“Competitive” is not a number.",d:"You should know what a job pays before you fall for it. Six Figs puts the pay first on media, marketing and advertising roles over $100K, so the next generation can see how high the ladder goes.",go:"Climb the ladder",u:"contrarian.apostrophie.org/work/six-figs",href:"/work/six-figs/",own:1,img:"work/sixfigs-film.jpg?v=2",vid:"work/sixfigs.mp4?v=2",pic:{site:["six-figs-site","The Six Figs website: Find jobs that pay $100K+, with a search box and a chart of pay by level"],digital:["six-figs-digital","The Six Figs pay estimate. Pick a level, company, size, city and function, and see the pay with the reasons behind it"],campaigns:["six-figs-campaigns","3 Six Figs posters in lime, black and white, and a phone with job alerts that lead with the pay"]},alt:"The Six Figs logo on black: SIX FIGS in heavy white capitals with one lime stroke in the X, above a lime bar that says JOBS THAT PAY $100K+, and the line Know the number.",fit:1},
 {no:"001",tags:"branding site",n:"Made of Moments",k:"Gift concierge",h:"Make a Tuesday feel like Christmas morning.",d:"Lauren O'Toole does it for a living. Her Atlanta gift concierge starts with the person. We started with the bow, and 1 knot ties the whole brand together.",go:"Unwrap it",u:"contrarian.apostrophie.org/work/made-of-moments",href:"/work/made-of-moments/",own:1,img:"work/madeofmoments.jpg?v=6",vid:"work/madeofmoments.mp4?v=7",alt:"The Made of Moments logo on 2 ivory paper doors: the name in blue script inside an oval, framed by a powder blue ribbon and bow, with a pattern of small bows behind it and blue hydrangeas, white magnolias and olive leaves at the foot of the doors",fit:1},
 {no:"005",tags:"branding site editorial campaigns",n:"On The Way To Winning",k:"Story platform",h:"Every name had a before.",d:"Most success stories skip the empty rooms, the early losses and the bets nobody believed in. We built those parts a home, for anyone still in the middle of theirs.",go:"Drive the road",u:"contrarian.apostrophie.org/work/on-the-way-to-winning",href:"/work/on-the-way-to-winning/",own:1,img:"work/otwtw-film.jpg?v=2",vid:"work/otwtw.mp4?v=2",pic:{site:["on-the-way-to-winning-site","The On The Way To Winning website: the stories before the success, under a large sand W"],editorial:["on-the-way-to-winning-site","The On The Way To Winning website: the stories before the success, under a large sand W"],campaigns:["on-the-way-to-winning-campaigns","3 On The Way To Winning posters. The first says Every name had a before, over a road at dawn"]},alt:"The On The Way To Winning logo on white: a large sand W behind the words ON THE WAY TO WINNING, black rules running out to both edges, and the line Every name had a before",fit:1},
-{no:"003",tags:"site",n:"Apostrophie",k:"Venture holding company",h:"What does a beginning look like?",d:"Countless specks of light, all drawn to 1 glowing core. It's the front door to a growing family of ventures, and we kept it quiet. No menu, no pitch. Just a name, and everything still to come.",u:"apostrophie.org",href:"https://apostrophie.org/",img:"work/apostrophie.jpg?v=hd1",vid:"work/apostrophie.mp4?v=1",alt:"Apostrophie website, white serif wordmark over a dark field of tiny violet and coral specks swirling around a soft glowing cloud",fit:1},
+{no:"003",tags:"site",n:"Apostrophie",k:"Venture holding company",h:"What does a beginning look like?",d:"Countless specks of light, all drawn to 1 glowing core. It's the front door to a growing family of ventures, and we kept it quiet. No menu, no pitch. Just a name, and everything still to come.",u:"apostrophie.org",href:"https://apostrophie.org/",img:"work/apostrophie.jpg?v=hd1",vid:"work/apostrophie.mp4?v=2",alt:"Apostrophie website, white serif wordmark over a dark field of tiny violet and coral specks swirling around a soft glowing cloud",fit:1},
 {no:"004",tags:"branding site editorial",n:"Brown Paper Doll",k:"Style diary",h:"She never saw herself in fashion. So we drew her in.",d:"The paper doll everyone remembers is cut from white paper. Lauren O'Toole's is cut from brown. We gave the doll a face, a closet and a website, for every girl still looking for one like her.",go:"Dress her yourself",u:"contrarian.apostrophie.org/work/brown-paper-doll",href:"/work/brown-paper-doll/",own:1,img:"work/brownpaperdoll.jpg?v=6",vid:"work/brownpaperdoll.mp4?v=7",pic:{site:["brown-paper-doll-site","The Brown Paper Doll website on a desktop and a phone, with the painted doll and her closet over the door"],editorial:["brown-paper-doll-site","The Brown Paper Doll website open on a post called A Trench for All Seasons"]},alt:"The Brown Paper Doll half drawn on white paper: her face, hair and hands are painted, and the paint is still coming down her pencil dress",fit:1},
 {c:1,no:"013",tags:"packaging branding experiential campaigns",n:"C'Real",k:"Cereal bodega",h:"Coffee owns the walk to work.",d:"Meet the cereal bodega that wants in.",u:"contrarian.apostrophie.org/work/creal",href:"/work/creal/",own:1,img:"work/creal-film.jpg?v=3",vid:"work/creal.mp4?v=3",pic:{experiential:["creal-experiential","The C'Real newsstand on a New York corner: a cream awning with the green script name, 2 people at the counter and a wall of cereal cups behind them"],campaigns:["creal-campaigns","A C'Real billboard on a brick wall in New York that says Your new favorite cup, beside a cup of Honey Rings"]},alt:"3 C'Real cups on a green newsstand counter: Honey Rings in butter yellow, Cocoa Comets in sky blue and Berry Flakes in blush pink, each with a clear pod of cereal under a forest green foil lid",fit:1},
 {c:1,no:"016",tags:"branding packaging campaigns",n:"DRAWS",k:"Underwear brand",h:"Blue collar. Red neck. Same good man.",d:"Southern underwear for the men who grew up saying draws.",u:"contrarian.apostrophie.org/work/draws",href:"/work/draws/",own:1,img:"work/draws-film.jpg?v=4",vid:"work/draws.mp4?v=4",fit:1,pic:{packaging:["draws-packaging","Two small sacks on an old store counter. Blue Collar is cotton printed with a horse, Red Neck is a red bandana with a raccoon on the label"],campaigns:["draws-campaigns","4 night camera pictures: a raccoon, a young man, a young woman and a goat, each caught with a pair of DRAWS"]},alt:"Night camera picture of a raccoon tugging a pair of underwear on a clothesline. The only color is its blue band."},
-{c:1,no:"015",tags:"packaging branding campaigns",n:"Soft Spot",k:"Razor brand",h:"Your bikini line isn't your shin.",d:"So we designed razors for the tender places.",u:"contrarian.apostrophie.org/work/soft-spot",href:"/work/soft-spot/",own:1,img:"work/soft-spot-film.jpg?v=1",vid:"work/soft-spot.mp4?v=1",fit:1,pic:{packaging:["soft-spot-packaging","Soft Spot boxes hanging on steel store pegs: Sightline in bone, Light Touch in butter yellow, Two Ways in mint and teal, and two pink boxes of refills. Both o's in the name are raised red buttons"],campaigns:["soft-spot-campaigns","5 Soft Spot posters side by side. The largest shows oxblood heels and cropped blue jeans with the words Just the ankles"]},alt:"4 Soft Spot razor boxes on a pale pink shelf in morning light: Sightline in bone with a window cut in the shape of the razor, Light Touch in butter yellow with 3 cobalt curves, Two Ways in mint and teal that meet like a comb, and a small pink box of refills"},
-{c:1,no:"014",tags:"branding packaging experiential",n:"Nice Cream!",k:"Ice cream brand",h:"I saved you the good bite.",d:"An ice cream brand built on handing someone a spoon.",u:"contrarian.apostrophie.org/work/nice-cream",href:"/work/nice-cream/",own:1,img:"work/nice-cream-film.jpg?v=1",vid:"work/nice-cream.mp4?v=1",pic:{packaging:["nice-cream-packaging","3 Nice Cream! pints, Vanilla Bean, Strawberry Swirl and Mint Chip. On each one, 2 hands raise their spoons for a toast"],experiential:["nice-cream-experiential","The Nice Cream! corner shop, wrapped in oxblood tile, with 2 people sharing a pint on a powder blue bench"]},alt:"The Nice Cream! name mark, a hand lettered cream script with an exclamation point, on deep oxblood.",fit:1},
-{c:1,no:"007",tags:"site branding digital campaigns",n:"Edgeproof",k:"Crypto trade intelligence",h:"Be brave. Bring the receipt.",d:"The full cost of a crypto trade, before you make it.",u:"contrarian.apostrophie.org/work/edgeproof",href:"/work/edgeproof/",own:1,img:"work/edgeproof-film.jpg?v=1",vid:"work/edgeproof.mp4?v=1",pic:{site:["edgeproof-site","The Edgeproof website: Pay less for every crypto trade, beside one trade priced on 12 venues"],digital:["edgeproof-digital","The Edgeproof demo open on Cost check, with the cost of 1 trade over 24 hours and 12 venues in order, cheapest first. Sample data"],campaigns:["edgeproof-campaigns","3 Edgeproof posters in blue, black and white. The first says Same trade. $750 apart"]},alt:"The Edgeproof logo on near black: a rounded blue square with a dashed grey cost line and a white line rising above it, beside the name Edgeproof.",fit:1},
+{c:1,no:"015",tags:"packaging branding campaigns",n:"Soft Spot",k:"Razor brand",h:"Your bikini line isn't your shin.",d:"So we designed razors for the tender places.",u:"contrarian.apostrophie.org/work/soft-spot",href:"/work/soft-spot/",own:1,img:"work/soft-spot-film.jpg?v=2",vid:"work/soft-spot.mp4?v=2",fit:1,pic:{packaging:["soft-spot-packaging","Soft Spot boxes hanging on steel store pegs: Sightline in bone, Light Touch in butter yellow, Two Ways in mint and teal, and two pink boxes of refills. Both o's in the name are raised red buttons"],campaigns:["soft-spot-campaigns","5 Soft Spot posters side by side. The largest shows oxblood heels and cropped blue jeans with the words Just the ankles"]},alt:"4 Soft Spot razor boxes on a pale pink shelf in morning light: Sightline in bone with a window cut in the shape of the razor, Light Touch in butter yellow with 3 cobalt curves, Two Ways in mint and teal that meet like a comb, and a small pink box of refills"},
+{c:1,no:"014",tags:"branding packaging experiential",n:"Nice Cream!",k:"Ice cream brand",h:"I saved you the good bite.",d:"An ice cream brand built on handing someone a spoon.",u:"contrarian.apostrophie.org/work/nice-cream",href:"/work/nice-cream/",own:1,img:"work/nice-cream-film.jpg?v=2",vid:"work/nice-cream.mp4?v=2",pic:{packaging:["nice-cream-packaging","3 Nice Cream! pints, Vanilla Bean, Strawberry Swirl and Mint Chip. On each one, 2 hands raise their spoons for a toast"],experiential:["nice-cream-experiential","The Nice Cream! corner shop, wrapped in oxblood tile, with 2 people sharing a pint on a powder blue bench"]},alt:"The Nice Cream! name mark, a hand lettered cream script with an exclamation point, on deep oxblood.",fit:1},
+{c:1,no:"007",tags:"site branding digital campaigns",n:"Edgeproof",k:"Crypto trade intelligence",h:"Be brave. Bring the receipt.",d:"The full cost of a crypto trade, before you make it.",u:"contrarian.apostrophie.org/work/edgeproof",href:"/work/edgeproof/",own:1,img:"work/edgeproof-film.jpg?v=2",vid:"work/edgeproof.mp4?v=2",pic:{site:["edgeproof-site","The Edgeproof website: Pay less for every crypto trade, beside one trade priced on 12 venues"],digital:["edgeproof-digital","The Edgeproof demo open on Cost check, with the cost of 1 trade over 24 hours and 12 venues in order, cheapest first. Sample data"],campaigns:["edgeproof-campaigns","3 Edgeproof posters in blue, black and white. The first says Same trade. $750 apart"]},alt:"The Edgeproof logo on near black: a rounded blue square with a dashed grey cost line and a white line rising above it, beside the name Edgeproof.",fit:1},
 {c:1,no:"017",tags:"branding packaging experiential campaigns",n:"Bakeria",k:"Bakery",h:"Everybody wants the middle.",d:"A bakery that slices dessert like pizza, so the middle comes first.",u:"contrarian.apostrophie.org/work/bakeria",href:"/work/bakeria/",own:1,img:"work/bakeria-film.jpg?v=3",vid:"work/bakeria.mp4?v=3",fit:1,pic:{packaging:["bakeria-packaging","3 Bakeria pizza boxes in a stack on cherry red: chocolate, pistachio and pink, each with a check box for the pie inside"],experiential:["bakeria-experiential","The Bakeria shop at dusk: an old brick corner building in Chicago with green tile and a round lit sign over the door"],campaigns:["bakeria-campaigns","3 Bakeria posters: The middle is the first bite. Nobody has to cut the cake. Half yours, half theirs."]},alt:"A giant cinnamon roll, cut in 8 slices like a pizza, on pistachio green"},
-{c:1,no:"012",tags:"branding site campaigns",n:"Privie",k:"Private AI for retail",h:"Know the want. Forget the who.",d:"Private AI for stores, designed to keep nothing about anyone.",u:"contrarian.apostrophie.org/work/privie",href:"/work/privie/",own:1,img:"work/privie-film.jpg?v=1",vid:"work/privie.mp4?v=1",pic:{site:["privie-site","The Privie website: AI that knows the want, not the who, beside a living map of a store in teal light"],campaigns:["privie-campaigns","3 Privie posters in black frames. The middle one says Your customers are not data. They are customers."]},alt:"The Privie logo on deep navy: the word privie in a soft, round lowercase serif with one teal bar over both i's where the dots would be, above the line The want, not the who.",fit:1}];
+{c:1,no:"012",tags:"branding site campaigns",n:"Privie",k:"Private AI for retail",h:"Know the want. Forget the who.",d:"Private AI for stores, designed to keep nothing about anyone.",u:"contrarian.apostrophie.org/work/privie",href:"/work/privie/",own:1,img:"work/privie-film.jpg?v=2",vid:"work/privie.mp4?v=2",pic:{site:["privie-site","The Privie website: AI that knows the want, not the who, beside a living map of a store in teal light"],campaigns:["privie-campaigns","3 Privie posters in black frames. The middle one says Your customers are not data. They are customers."]},alt:"The Privie logo on deep navy: the word privie in a soft, round lowercase serif with one teal bar over both i's where the dots would be, above the line The want, not the who.",fit:1}];
 /* real projects first, then the concepts, whatever order the list is in */
 W.sort((a,b)=>(a.c||0)-(b.c||0));
 const card=w=>{const img=`<img src="${w.img}" alt="${esc(w.alt)}" loading="lazy" class="${w.fit?"fit":""}"${w.t?` style="transition-duration:${+w.t}s"`:""}>${w.vid?`<video muted${w.from?` data-from="${w.from}" class="cut"`:" loop"} playsinline preload="none" aria-hidden="true" data-src="${w.vid}"${w.own?" data-own":""}></video>`:""}<span class="ed" aria-hidden="true">1/1</span>`;
@@ -450,12 +464,12 @@ ${w.href?`<a class="scr" href="${w.href}"${w.own?"":` target="_blank" rel="noope
 document.getElementById("grid").innerHTML=W.filter(w=>!w.c).map(card).join("");
 document.getElementById("con").insertAdjacentHTML("beforeend",W.filter(w=>w.c).map(card).join(""));
 /* filters. The address keeps the choice, so contrarian.apostrophie.org/?work=packaging opens on the packaging */
-const still=matchMedia("(prefers-reduced-motion: reduce)");
+const calm=matchMedia("(prefers-reduced-motion: reduce)"),still={get matches(){return calm.matches||document.documentElement.classList.contains("still")}};
 {const $=id=>document.getElementById(id),grid=$("grid"),con=$("con"),fil=$("fil"),nx=document.querySelector(".next"),cards=[...grid.children,...con.querySelectorAll(".shot")],has=W.map(w=>w.tags.split(" "));
 /* 1 project. 5 concepts. */
 const tally=y=>[["project",0],["concept",1]].map(([n,s])=>[W.filter((w,i)=>y[i]&&!!w.c===!!s).length,n]).filter(([c])=>c).map(([c,n])=>`${c} ${n}${c>1?"s":""}`);
 nx.querySelector(".lab").textContent="No. "+String(W.length+1).padStart(3,"0");
-fil.innerHTML=[["","Everything"],...F].map(([k,n])=>{const y=has.map(t=>!k||t.includes(k)),c=y.filter(Boolean).length;return `<button type="button" data-t="${k}" aria-pressed="false" aria-label="${n}, ${tally(y).join(" and ")}"><b>${n}</b><span class="maps" aria-hidden="true">${[0,1].map(s=>`<span class="map${s?" cw":""}">${y.map((v,i)=>!!W[i].c===!!s?`<i${v?' class="y"':""}></i>`:"").join("")}</span>`).join("")}</span><small>${String(c).padStart(2,"0")}</small></button>`}).join("");
+fil.innerHTML=[["","Everything","Every kind of work we make, on one wall."],...F].map(([k,n,note],at)=>{const y=has.map(t=>!k||t.includes(k)),c=y.filter(Boolean).length;return `<button type="button" data-t="${k}" aria-pressed="false" aria-label="${n}, ${tally(y).join(" and ")}"><span class="no" aria-hidden="true">${String(at).padStart(2,"0")}</span><b>${n}</b><span class="nt" aria-hidden="true">${note.replace("{n}",c)}</span><span class="maps" aria-hidden="true">${[0,1].map(s=>`<span class="map${s?" cw":""}">${y.map((v,i)=>!!W[i].c===!!s?`<i${v?' class="y"':""}></i>`:"").join("")}</span>`).join("")}</span><small>${String(c).padStart(2,"0")}</small></button>`}).join("");
 let now="";const moves=new Map();
 const show=(k,move)=>{const f=F.find(x=>x[0]===k);now=k=f?k:"";
 const was=new Map(cards.filter(c=>!c.hidden).map(c=>[c,c.getBoundingClientRect()]));moves.forEach(a=>a.cancel());moves.clear();
@@ -469,23 +483,27 @@ grid.hidden=!big;con.hidden=!small;con.style.setProperty("--w",4-small%4);con.st
 for(const b of document.querySelectorAll("#fil button"))b.setAttribute("aria-pressed",b.dataset.t===k);
 for(const b of grid.querySelectorAll(".tags button"))b.classList.toggle("on",b.dataset.t===k);
 $("said").innerHTML=`<b>${tally(cards.map(c=>!c.hidden)).join(". ")}.</b> ${f?f[2].replace("{n}",on.length):"No two alike."}`;
-$("back").hidden=!k;$("nxp").textContent=f?f[4]:"The next one of one could be yours.";
+$("back").hidden=!k;{const t=$("tune");t.querySelector("span").textContent=f?f[1]:"Everything";t.querySelector("small").textContent=String(on.length).padStart(2,"0")}$("nxp").textContent=f?f[4]:"The next one of one could be yours.";
 if(!move||still.matches)return;
 for(const c of on){const a=was.get(c),b=c.getBoundingClientRect();if(b.top>innerHeight||b.bottom<0)continue;
 const near=a&&Math.abs(a.top-b.top)<innerHeight;if(near&&a.top===b.top&&a.left===b.left)continue;
 moves.set(c,c.animate(near?[{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`},{transform:"none"}]:[{transform:"translateY(28px)",opacity:0},{transform:"none",opacity:1}],{duration:near?460:380,easing:"cubic-bezier(.2,.8,.2,1)"}))}};
-const pick=(k,jump)=>{show(k,!jump);const u=new URL(location.href);k?u.searchParams.set("work",k):u.searchParams.delete("work");history.replaceState(history.state,"",u);
-/* from a card or the end of the wall, go back up to the filters so the new set starts at the top */
-if(jump){fil.querySelector(`[data-t="${k}"]`).focus({preventScroll:true});fil.scrollIntoView({behavior:still.matches?"auto":"smooth",block:"start"})}};
+const pick=(k,jump)=>{show(k,jump!==2);const u=new URL(location.href);k?u.searchParams.set("work",k):u.searchParams.delete("work");history.replaceState(history.state,"",u);
+/* the wall starts under the list of filters, so every choice goes there */
+if(document.documentElement.classList.contains("mo")){document.dispatchEvent(new CustomEvent("ct-pick",{detail:{k:now,jump}}));return}
+if(jump)$("said").scrollIntoView({behavior:still.matches?"auto":"smooth",block:"start"});if(jump===2)$("said").focus({preventScroll:true})};
 /* fetch the first pictures of a set as the pointer reaches its filter, so the wall turns at once */
 fil.addEventListener("pointerover",e=>{const b=e.target.closest("button"),k=b&&b.dataset.t;if(!k||b.dataset.got)return;b.dataset.got=1;W.filter(w=>w.tags.split(" ").includes(k)).slice(0,4).forEach(w=>{if(w.pic&&w.pic[k])new Image().src=`work/wall/${w.pic[k][0]}.jpg?v=7`})});
-fil.addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(b.dataset.t)});
-grid.addEventListener("click",e=>{const b=e.target.closest(".tags button");if(b)pick(b.dataset.t===now?"":b.dataset.t,true)});
-$("back").addEventListener("click",()=>pick("",true));
+fil.addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(b.dataset.t,e.detail?1:0)});
+grid.addEventListener("click",e=>{const b=e.target.closest(".tags button");if(b)pick(b.dataset.t===now?"":b.dataset.t,2)});
+/* the tuner steps through the same list, and goes round */
+$("tune").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const K=["",...F.map(f=>f[0])];pick(K[(K.indexOf(now)+ +b.dataset.s+K.length)%K.length],1)});
+$("back").addEventListener("click",()=>pick("",2));
 /* the open edition ticks the right box on the brief */
 $("nxb").addEventListener("click",()=>{const f=F.find(x=>x[0]===now);if(!f)return;for(const x of document.querySelectorAll("input[name=nd]"))if(x.value===f[3]&&!x.checked)x.click()});
 const q=new URLSearchParams(location.search).get("work");show(q);
-if(now&&!location.hash)document.getElementById("work").scrollIntoView({behavior:"instant"})}
+if(now&&!location.hash&&!document.documentElement.classList.contains("mo"))$("said").scrollIntoView({behavior:"instant"});
+window.__wall={W,F,now:()=>now,pick}}
 const fitEnd=()=>{for(const s of document.querySelectorAll(".scr")){const im=s.querySelector("img");if(im.classList.contains("fit"))continue;const d=s.clientHeight-im.offsetHeight;s.style.setProperty("--end",Math.min(0,d)+"px")}};
 for(const im of document.querySelectorAll(".scr img"))im.addEventListener("load",fitEnd);
 const ro=new ResizeObserver(fitEnd);ro.observe(document.getElementById("grid"));
@@ -498,7 +516,7 @@ const go=()=>{if(noMotion.matches||card.classList.contains("pic")||touch&&card.c
 /* finished work first, then the film from second zero. On a phone the finished picture holds a beat before the film starts */
 const run=()=>{if(card.classList.contains("pic"))return;const p=v.play();if(p)p.catch(()=>{})};if(!own||!v.paused){run();return}if(v.currentTime)v.currentTime=0;if(touch)wait=setTimeout(run,1300);else run()};
 const run2=()=>{const p=v.play();if(p)p.catch(()=>{})};
-const stop=()=>{clearTimeout(wait);v.pause();v.classList.remove("on")};
+const stop=()=>{clearTimeout(wait);if(card.classList.contains("run"))return;v.pause();v.classList.remove("on")};
 v.addEventListener("playing",()=>v.classList.add("on"));
 /* some films start outside and go in. Once inside they repeat from the door, not from the street */
 if(v.dataset.from)v.addEventListener("ended",()=>{if(!v.classList.contains("on"))return;v.currentTime=+v.dataset.from;run2()});
@@ -526,7 +544,7 @@ needs().forEach(x=>x.addEventListener("change",jobs));jobs();
 /* ENDPOINT: the Google Apps Script web app URL. Empty means fall back to the email draft. */
 const ENDPOINT="https://script.google.com/macros/s/AKfycbwHY-mm82h0RzzjMv199z9R-Fy1RqQ269luoAYoPp5J1oMtNxbdRq5cMe3Ir0Vbi42_vQ/exec";
 const f=document.getElementById("f"),out=document.getElementById("out"),ok=document.getElementById("ok"),pv=document.getElementById("pv"),ml=document.getElementById("ml"),er=document.getElementById("er"),sb=document.getElementById("sb"),sbt=document.getElementById("sbt");
-const motion=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
+const motion=()=>still.matches?"auto":"smooth";
 let body="";
 const fallback=()=>{out.classList.add("on");out.scrollIntoView({behavior:motion(),block:"nearest"})};
 f.addEventListener("submit",async e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();
