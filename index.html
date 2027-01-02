@@ -43,9 +43,9 @@ p{margin:0}a{color:inherit}.mute{color:var(--mute)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="motion/motion.css?v=4">
-<script src="motion/field.js?v=4" defer></script>
-<script src="motion/motion.js?v=4" defer onerror="document.documentElement.classList.remove('mo','opening')"></script>
+<link rel="stylesheet" href="motion/motion.css?v=5">
+<script src="motion/field.js?v=5" defer></script>
+<script src="motion/motion.js?v=5" defer onerror="document.documentElement.classList.remove('mo','opening')"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="grain" viewBox="0 0 144 28">
@@ -289,7 +289,7 @@ a.scr:focus-visible{outline-offset:-4px}
 
 <style>
 .bgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,80px);align-items:start}
-form{display:grid;gap:18px}
+form{display:grid;gap:18px}form[hidden]{display:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 label{display:grid;gap:8px;font-weight:600;font-size:15px}label[hidden]{display:none}
 input,select,textarea{font:16px "Inter Tight",sans-serif;color:var(--paper);background:#1b1917;border:2px solid #3a3532;padding:14px 16px;min-height:54px;width:100%}

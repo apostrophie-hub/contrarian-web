@@ -12,12 +12,15 @@ The home page does not slide. It stays on one screen, and the scroll brings in t
 - `motion/motion.js` is the director. `add(...)` lists the modules in order, and each `beat(...)` is one stop of the scroll: the room color, the look of the bars, and the words that arrive. `tr` is how far the scroll goes to the next stop, in screen heights.
 - One push of the wheel, the trackpad or the finger brings one module, always at the same calm speed. `follow` sets that speed (`LH*1.05` is screen heights a second), `push` counts the pushes. Slower is safer than faster.
 - The work is as large as the screen allows: beside the words on a wide window, over them on a window that is more square and on a phone. `work` measures all of this. The place for a picture is always 16:10 and so is every film and picture of a project, so nothing is cut off. Give a new project 16:10 files, at least 1280 x 800. The film starts when its screen arrives, and the films of the concepts run while their screen is on.
-- One topic is one stop. The four rules share one screen and so do the four steps, so that the work comes early.
+- One topic is one stop. The four rules share one screen and so do the four steps, so that the work comes early. The question "How far do you want to go?" and its two offers share one screen too.
+- Nothing ever scrolls inside a module. `whole` measures each module in the window. What does not fit gets a little smaller, at the same proportions. Where it would be too small to read (`SMALL`), a module with `pages(...)` takes pages, and each page is a whole screen with its own push: the brief has 3, the questions 2, the offers 2. On a large screen the pages stand side by side on one screen.
+- A browser that is zoomed in or out can rest a part of a pixel beside a stop. `find` counts that as the stop. Without this the films do not start.
+- On a phone, the module holds still while the keyboard is open. When the brief is sent, "Brief sent" takes the whole screen in place of the form.
 - The normal cursor stays. Nothing follows it, except the picture over the list of the kinds of work.
 - `motion/field.js` draws the bars (WebGL2, no library). Each object is a short function that returns a list of bars. If the browser cannot draw it, the page turns into the normal page.
 - `motion/motion.css`: part 1 is for everybody, part 2 (`.mo`) is for the one screen page only.
 - After a change to a file in `motion/`, raise its `?v=` number in `index.html`.
-- Before a change goes live, look at every stop at 1438 x 784, 900 x 735, 390 x 844 and 360 x 640. Nothing may sit under the menu or under the line at the bottom. A module that is taller than the screen moves inside its own stop.
+- Before a change goes live, look at every stop at 1920 x 950, 1438 x 784, 1280 x 600, 900 x 735, 768 x 950, 390 x 844, 390 x 664, 360 x 640, 375 x 553 and 844 x 340 (a phone on its side), and once with the browser at 90 percent zoom. Nothing may sit under the menu or under the line at the bottom. Send the brief once on a phone size, with a made up address for the form.
 
 ## Words and credits
 
