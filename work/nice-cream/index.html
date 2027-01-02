@@ -415,8 +415,8 @@ void main(){
   gl.uniform2f(u("S"),cv.width,cv.height);gl.uniform1f(u("D"),D);gl.uniform1f(u("U"),U);gl.uniform4fv(u("A"),A);gl.uniform4fv(u("B"),B);
   ink()};
  const draw=()=>{if(!W)return;gl.uniform1f(u("LT"),t);gl.drawArrays(gl.TRIANGLES,0,3)};
- let cost=0,cnt=0;
- const tick=now=>{raf=on?requestAnimationFrame(tick):0;const dt=Math.min((now-(last||now))/1000,.05);if(last){cost+=now-last;if(++cnt===50){if(cost/cnt>26&&slow<2){slow++;size()}cost=cnt=0}}last=now;t+=dt;draw()};
+ let cost=0,cnt=0,bad=0;
+ const tick=now=>{raf=on?requestAnimationFrame(tick):0;const dt=Math.min((now-(last||now))/1000,.05);if(last){const g=now-last;cost+=g;if(g>220&&++bad===4){cv.dispatchEvent(new Event("tooslow"));return}if(++cnt===50){if(cost/cnt>26&&slow<2){slow++;size()}cost=cnt=0;bad=0}}last=now;t+=dt;draw()};
  addEventListener("resize",()=>{size();draw()});new ResizeObserver(()=>{size();draw()}).observe(sec);
  return {size,draw,play(v){if(v===on)return;on=v;last=0;cost=cnt=0;if(on&&!raf)raf=requestAnimationFrame(tick)},at(v){t=v;draw()}}
 };
@@ -464,7 +464,7 @@ const play=on=>{if(calm||!on){film.pause();if(calm)film.controls=true;if(calm)ar
 /* 4: the melt */
 const mark=$("#mark"),mk=$("#mk");let mt=null,tried=false;
 const flat=()=>{const i=new Image;i.className="drip";i.alt="";i.src="img/drip.webp";i.width=2876;i.height=724;mk.replaceWith(i)};
-const melts=on=>{if(!tried){tried=true;try{mt=melt(mark,mk,$(".mark .lg"),$(".mark .m1"))}catch(e){mt=null}if(!mt){flat();return}mk.addEventListener("webglcontextlost",()=>{mt&&mt.play(false);mt=null;flat()});mt.size();mt.draw()}if(mt){if(on)mt.size();mt.draw();mt.play(on&&!calm)}};
+const melts=on=>{if(!tried){tried=true;try{mt=melt(mark,mk,$(".mark .lg"),$(".mark .m1"))}catch(e){mt=null}if(!mt){flat();return}const drop=()=>{if(!mt)return;mt.play(false);mt=null;flat()};mk.addEventListener("webglcontextlost",drop);mk.addEventListener("tooslow",drop);mt.size();mt.draw()}if(mt){if(on)mt.size();mt.draw();mt.play(on&&!calm)}};
 const marks=()=>{const g=$(".mark .m1"),w=$(".mark .w"),l=$(".mark .lg");w.style.zoom="";l.style.width="";const stack=getComputedStyle(g).display==="flex",r=inner(g);if(stack){const mn=w.getBoundingClientRect().height;if(mn>r*.5)fit(w,()=>r*.5);const left=r-w.getBoundingClientRect().height-24;if(l.getBoundingClientRect().height>left)l.style.width=Math.max(120,left*1.665)+"px"}else{fit(w,()=>r);if(l.getBoundingClientRect().height>r)l.style.width=r*1.665+"px"}};
 
 /* 3, 6, 7 */
@@ -481,13 +481,13 @@ const cv=$("#pour");let P_=null;if(!calm){try{P_=pourer(cv)}catch(e){P_=null}}
 if(!P_&&!calm)root.classList.add("slide");
 const settle=i=>{M.forEach((m,k)=>{m.classList.toggle("on",k===i);m.classList.remove("next","back");m.style.zIndex=""});map.forEach((a,k)=>k===i?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"));$("#map").style.setProperty("--hud",M[i].dataset.hud);play(i===2);melts(i===3);roll(i===1);if(i>=1)arm()};
 let busy=false,want=null,t0=0,dur=1250,weak=false; /* weak: a machine that cannot draw the pour gets a plain slide */
-const go=(i,o={})=>{i=clamp(i,0,M.length-1);if(busy){want=i;return}if(i===cur)return;const back=i<cur,to=M[i];cur=i;if(!o.quiet)history.replaceState(null,"",i?"#"+to.id:location.pathname+location.search);
+const go=(i,o={})=>{i=clamp(i,0,M.length-1);if(busy){want=i;return}if(i===cur)return;const back=i<cur,to=M[i];cur=i;try{history.replaceState(null,"",i?"#"+to.id:location.pathname+location.search)}catch(e){}
  if(to.id==="mark"&&!tried)melts(false);
  const done=()=>{busy=false;if(o.focus!==false&&document.activeElement&&document.activeElement!==document.body&&!to.contains(document.activeElement)&&main.contains(document.activeElement))document.activeElement.blur();if(want!=null&&want!==cur){const w=want;want=null;dur=950;go(w)}else{want=null;dur=1250}};
  if(calm||o.now){settle(i);done();return}busy=true;
  if(!P_||P_.lost){root.classList.add("slide");t0=performance.now();to.classList.add("next");if(back)to.classList.add("back");const end=()=>{to.removeEventListener("animationend",ae);clearTimeout(tm);settle(i);done()},ae=e=>{if(e.target===to)end()},tm=setTimeout(end,1100);to.addEventListener("animationend",ae);return}
- let sw=false,last=0,slow=0;t0=0;P_.set(i*1.37+1,to.dataset.cream,to.dataset.fleck);cv.style.visibility="visible";
- const step=n=>{if(!t0){t0=n;last=n}const dt=n-last;last=n;if(dt>34&&++slow===8&&!P_.slow())weak=true;if(dt>120)t0+=dt-60;const k=clamp((n-t0)/dur,0,1);if(P_.lost){cv.style.visibility="hidden";settle(i);done();return}
+ let sw=false,last=0,slow=0,bad=0;t0=0;P_.set(i*1.37+1,to.dataset.cream,to.dataset.fleck);cv.style.visibility="visible";
+ const step=n=>{if(!t0){t0=n;last=n}const dt=n-last;last=n;if(dt>34&&++slow===8&&!P_.slow())weak=true;if(dt>120){t0+=dt-60;/* no graphics chip: do not make anyone wait for the cream */if(dt>170&&++bad===2){P_=null;cv.style.visibility="hidden";settle(i);done();return}}const k=clamp((n-t0)/dur,0,1);if(P_.lost){cv.style.visibility="hidden";settle(i);done();return}
   if(k>=.505&&!sw){sw=true;settle(i)}P_.draw(back?1-k:k);if(k<1)requestAnimationFrame(step);else{P_.draw(-1);cv.style.visibility="hidden";if(weak)P_=null;done()}};requestAnimationFrame(step)};
 const by=d=>{if(busy){const k=(performance.now()-t0)/dur;if(t0&&k>.3)want=clamp(cur+d,0,M.length-1);return}go(cur+d)};
 
@@ -512,7 +512,9 @@ addEventListener("hashchange",()=>{const i=at(location.hash);if(i>=0)go(i)});
 /* ---------- start ---------- */
 if("scrollRestoration" in history)history.scrollRestoration="manual";scrollTo(0,0);
 layout();{const i=Math.max(0,at(location.hash));cur=i;settle(i)}
-if(document.fonts)document.fonts.ready.then(layout);addEventListener("load",()=>{layout();if(!save)setTimeout(()=>{arm();let n=1;const next=()=>{if(n>=P.length)return;const im=new Image;im.onload=im.onerror=next;im.src=`img/r3/pint-${P[n++].s}.webp`};next()},600)});
+if(document.fonts)document.fonts.ready.then(layout);/* draw both creams once while nobody looks, so the first push does not wait for them */
+const warm=()=>{if(busy)return;if(P_){P_.set(1,"#FFC9CE","#C93344");P_.draw(.3);P_.draw(-1)}setTimeout(()=>{if(!tried&&!busy)melts(false)},250)};
+addEventListener("load",()=>{layout();setTimeout(warm,350);if(!save)setTimeout(()=>{arm();let n=1;const next=()=>{if(n>=P.length)return;const im=new Image;im.onload=im.onerror=next;im.src=`img/r3/pint-${P[n++].s}.webp`};next()},600)});
 let rz=0;addEventListener("resize",()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(layout)});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)film.pause();else play(cur===2)});
 }
