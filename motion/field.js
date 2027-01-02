@@ -73,7 +73,7 @@ vec3 p=M*vec3(ax+lx*cos(th),y,lx*sin(th))+vec3(R.xy,0.);float W=D-p.z;gl_Positio
 const SF=`#version 300 es
 precision highp float;in vec2 ua,ub;in float s;flat in float c,w;uniform sampler2D A,B,V;uniform float vm;uniform vec2 ka,kb,kv,sh;out vec4 o;
 vec2 fit(vec2 u,vec2 k){vec2 t=(u-.5)*k+.5+(1.-k)*.5*sh;return vec2(t.x,1.-t.y);}
-void main(){vec2 u=c>=0.?ua:ub;if(u.x<0.||u.x>1.||abs(c)<.02)discard;vec3 k=c>=0.?(s<clamp(vm*1.7-w*.7,0.,1.)*1.002-.001?texture(V,fit(u,kv)).rgb:texture(A,fit(u,ka)).rgb):texture(B,fit(u,kb)).rgb;float l=abs(c);o=vec4(k*(.25+.75*l*(2.-l)),1.);}`;
+void main(){vec2 u=c>=0.?ua:ub;if(u.x<0.||u.x>1.||abs(c)<.02)discard;vec3 k=c>=0.?(clamp(s,0.,.999)<clamp(vm*1.7-w*.7,0.,1.)*1.002-.001?texture(V,fit(u,kv)).rgb:texture(A,fit(u,ka)).rgb):texture(B,fit(u,kb)).rgb;float l=abs(c);o=vec4(k*(.25+.75*l*(2.-l)),1.);}`;
 
 const make=cv=>{
 const gl=cv.getContext("webgl2",{antialias:true,alpha:false,powerPreference:"high-performance"});if(!gl)return null;
