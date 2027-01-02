@@ -9,11 +9,14 @@ To update: change `index.html` (and any image in `work/`) and commit. Changes go
 The home page does not slide. It stays on one screen, and the scroll brings in the next module. About 2,400 small bars, cut at the angle of the mark, never leave the stage. They become the object of each module: a wall, 1/1, arrows, a page, a cube, a billboard, a road, a paper plane, a question mark.
 
 - `index.html` holds all the words, in normal page order. It works without the motion: with JavaScript off, with "reduce motion" on, or with the "Motion on" switch off, the page is a normal page that slides.
-- `motion/motion.js` is the director. `add(...)` lists the modules in order, and each `beat(...)` is one stop of the scroll: the room color, the look of the bars, and the words that arrive. `hold` is how long a stop lasts, `tr` is how long the move to the next one takes, both in screen heights.
+- `motion/motion.js` is the director. `add(...)` lists the modules in order, and each `beat(...)` is one stop of the scroll: the room color, the look of the bars, and the words that arrive. `tr` is how far the scroll goes to the next stop, in screen heights.
+- One push of the wheel, the trackpad or the finger brings one module, always at the same calm speed. `follow` sets that speed (`LH*1.05` is screen heights a second), `push` counts the pushes. Slower is safer than faster.
+- The work is as large as the screen allows: beside the words on a wide window, over them on a window that is more square and on a phone. Between two projects the picture fills the screen. `work` measures all of this. At most a fifth of a picture is cut, so keep words in a film away from its edges.
+- The normal cursor stays. Nothing follows it, except the picture over the list of the kinds of work.
 - `motion/field.js` draws the bars (WebGL2, no library). Each object is a short function that returns a list of bars. If the browser cannot draw it, the page turns into the normal page.
 - `motion/motion.css`: part 1 is for everybody, part 2 (`.mo`) is for the one screen page only.
 - After a change to a file in `motion/`, raise its `?v=` number in `index.html`.
-- Before a change goes live, look at every stop at 1438 x 784, 390 x 844 and 360 x 640. Nothing may sit under the menu or under the line at the bottom. A module that is taller than the screen moves inside its own stop.
+- Before a change goes live, look at every stop at 1438 x 784, 900 x 735, 390 x 844 and 360 x 640. Nothing may sit under the menu or under the line at the bottom. A module that is taller than the screen moves inside its own stop.
 
 ## Words and credits
 

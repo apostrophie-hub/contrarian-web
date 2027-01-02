@@ -10,7 +10,7 @@ const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,span=(v,a,b)=>cla
 const fine=matchMedia("(hover:hover) and (pointer:fine)").matches,coarse=matchMedia("(pointer:coarse)").matches;
 const make=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const calm=()=>{root.classList.remove("mo","opening");root.classList.add("still");$$(".st,.ch").forEach(e=>e.removeAttribute("style"))};
+const calm=()=>{const ef=$(".ef");if(ef){ef.classList.remove("ef");$("footer").append(ef)}root.classList.remove("mo","opening");root.classList.add("still");$$(".st,.ch").forEach(e=>e.removeAttribute("style"))};
 const F=window.CTField,wall=window.__wall;if(!F||!wall)return calm();
 const rgb=F.rgb;
 
@@ -55,7 +55,7 @@ cv.addEventListener("webglcontextlost",e=>{e.preventDefault();lost=true;calm();s
 
 /* ---------- THE MODULES ---------- */
 const sub=(after,id,html,cls)=>{const st=make("div","st",html);st.id=id;after.after(st);if(cls)st.firstElementChild.className+=" "+cls;return st};
-const sts=$$(".st"),[sTop,sWhy,sRisk,sRules,sWork,sWays,sProc,sBrief,sFaq,sEnd,sFoot]=sts;sRisk.id="risk";sRules.id="rules";
+const sts=$$(".st"),[sTop,sWhy,sRisk,sRules,sWork,sWays,sProc,sBrief,sFaq,sEnd]=sts;sRisk.id="risk";sRules.id="rules";
 const ch=st=>$(":scope>.ch",st);
 /* risk, rules and process get a place for their object */
 const obj=()=>{const o=make("div","obj");o.setAttribute("aria-hidden","true");return o};
@@ -63,6 +63,7 @@ const obj=()=>{const o=make("div","obj");o.setAttribute("aria-hidden","true");re
 {const w=$(".wrap",sRules),d=make("div","duo");d.append($(".rules",w),obj());w.append(d)}
 {const w=$(".wrap",sProc),d=make("div","duo");d.append(obj(),$(".steps",w));w.append(d)}
 {const h=$("#faq h2"),d=make("div");h.before(d);d.append(h,obj())}
+{const f=$("footer .wrap");f.classList.add("ef");ch(sEnd).append(f)}
 {const c=$("#ways .cards"),p=make("div","pks");c.before(p);p.append(c,$("#ways .fine"))}
 /* the billboard and the concepts leave the wall and get a module each */
 const sReel=sub(sWork,"reel",'<section class="ch reel" aria-label="The projects" tabindex="-1"><div class="duo"><div class="pjs"></div><a class="scrn" href="#reel" tabindex="-1" aria-hidden="true"></a></div><div class="bar_"></div></section>');
@@ -79,21 +80,21 @@ el.innerHTML="";out.forEach((l,i)=>{if(i)el.append(" ");el.append(l)})};
 const rl=(e,k=0)=>{e.classList.add("rl");e.style.setProperty("--q",k);lines.set(e,null);return e};
 
 /* ---------- BEATS: one stop of the scroll. A module has one or more ---------- */
-const beat=(room,look,parts=[],o={})=>({room,look,parts,hold:.22,tr:.78,...o});
+/* hold: how far the scroll goes before a stop lets go. tr: how far it goes to the next one. Both in screen heights */
+const beat=(room,look,parts=[],o={})=>({room,look,parts,hold:.04,tr:1.2,...o});
 const S=[];const add=(st,map,lab,all,beats,o={})=>{const s={st,ch:ch(st),map,lab,all,beats,pan:0,...o};s.ch.tabIndex=-1;S.push(s);return s};
-add(sTop,0,["Independent design collective","Scroll"],[...fx($$("h1",sTop),3),...fx($$(".hsub,.cta",sTop),5),...fx($$(".stats>div",sTop),8),$(".wm",sTop).parentNode],[beat(ROOM.red,L.hero,[],{hold:.18})]);
-{const [a,b]=$$(".big>span",sWhy);add(sWhy,1,["01 / What we believe","So why you, Contrarian?"],fx([$("#pbh"),...$$(".pb li",sWhy)],6),[beat(ROOM.ink,L.avg,[rl(a)]),beat(ROOM.ink,L.odd,[rl(b)],{dive:1,tr:1.15,hold:.3})])}
-{const [a,b]=$$(".lede>span",sRisk);add(sRisk,2,["01 / What we believe","So why you, Contrarian?"],[],[beat(ROOM.red,L.wall,[rl(a)]),beat(ROOM.red,L.burst,[rl(b)],{hold:.34,flight:1})],{obj:$(".obj",sRisk)})}
-add(sRules,3,["01 / What we believe","So why you, Contrarian?"],[],$$(".rules>div",sRules).map((d,i)=>beat(ROOM.ink,[L.one,L.fast,L.paper,L.cube][i],[...fx([$("b",d)]),rl($("h3",d),1),...fx([$("p",d)],5)],{tr:.68})),{obj:$(".obj",sRules)});
+add(sTop,0,["Independent design collective","Scroll"],[...fx($$("h1",sTop),3),...fx($$(".hsub,.cta",sTop),5),...fx($$(".stats>div",sTop),8),$(".wm",sTop).parentNode],[beat(ROOM.red,L.hero)]);
+{const [a,b]=$$(".big>span",sWhy);add(sWhy,1,["01 / What we believe","So why you, Contrarian?"],fx([$("#pbh"),...$$(".pb li",sWhy)],6),[beat(ROOM.ink,L.avg,[rl(a)]),beat(ROOM.ink,L.odd,[rl(b)],{dive:1,tr:1.6})])}
+{const [a,b]=$$(".lede>span",sRisk);add(sRisk,2,["01 / What we believe","So why you, Contrarian?"],[],[beat(ROOM.red,L.wall,[rl(a)]),beat(ROOM.red,L.burst,[rl(b)],{flight:.7})],{obj:$(".obj",sRisk)})}
+add(sRules,3,["01 / What we believe","So why you, Contrarian?"],[],$$(".rules>div",sRules).map((d,i)=>beat(ROOM.ink,[L.one,L.fast,L.paper,L.cube][i],[...fx([$("b",d)]),rl($("h3",d),1),...fx([$("p",d)],5)],{tr:1.05})),{obj:$(".obj",sRules)});
 add(sWork,4,["02 / The work","Prove it"],[rl($("h2",sWork)),...fx([$(".whead p",sWork),...$$("#fil button",sWork)],2)],[beat(ROOM.paper,L.quiet)]);
 const reel=add(sReel,4,["02 / The work","Prove it"],[...fx([$("#tune")],4)],[]);
 const con=add(sCon,5,["02 / The work","Prove it"],fx($$("#con>*")),[beat(ROOM.paper,L.quiet)]);
-add(sWays,6,["03 / Ways to work","What am I signing up for?"],[],[beat(ROOM.red,L.road,[rl($("h2",sWays)),...fx([$(".phead p",sWays)],5)]),beat(ROOM.red,L.lane,[$("#ways .pks"),...fx([$("#ways .fine")],8)],{hold:.34})]);
-add(sProc,7,["04 / How it works","No endless meetings"],[rl($("h2",sProc))],$$(".step",sProc).map((d,i)=>beat(ROOM.paper,[L.plane,L.talk,L.bolt,L.up][i],[...fx([$(".d",d)]),rl($("h3",d),1),...fx([$("p",d)],5)],{tr:.68})),{obj:$(".obj",sProc)});
+add(sWays,6,["03 / Ways to work","What am I signing up for?"],[],[beat(ROOM.red,L.road,[rl($("h2",sWays)),...fx([$(".phead p",sWays)],5)]),beat(ROOM.red,L.lane,[$("#ways .pks"),...fx([$("#ways .fine")],8)])]);
+add(sProc,7,["04 / How it works","No endless meetings"],[rl($("h2",sProc))],$$(".step",sProc).map((d,i)=>beat(ROOM.paper,[L.plane,L.talk,L.bolt,L.up][i],[...fx([$(".d",d)]),rl($("h3",d),1),...fx([$("p",d)],5)],{tr:1.05})),{obj:$(".obj",sProc)});
 add(sBrief,8,["05 / Start","Two minutes, tops"],[rl($("h2",sBrief)),...fx($$(".bgrid>div>.lede",sBrief),3),...fx($$("#f>*:not(.hp)",sBrief),4)],[beat(ROOM.ink,L.floor)]);
 add(sFaq,8,["06 / Questions","I actually want to learn more"],[rl($("h2",sFaq)),...fx($$("details",sFaq),2)],[beat(ROOM.paper,L.ask)],{obj:$(".obj",sFaq)});
-add(sEnd,9,["Make trouble","One of one"],fx([...$$(".row",sEnd).map(r=>{const b=make("div");r.before(b);b.append(r);return b}),...$$(".wrap>*",sEnd)]),[beat(ROOM.red,L.storm)]);
-add(sFoot,9,["Contrarian Design","An Apostrophie company"],fx([$(".fcap",sFoot),$("footer .wrap")],6),[beat(ROOM.ink,L.floor)]);
+add(sEnd,9,["Make trouble","One of one"],fx([...$$(".row",sEnd).map(r=>{const b=make("div");r.before(b);b.append(r);return b}),...$$(".wrap:not(.ef)>*",sEnd),$(".ef")]),[beat(ROOM.red,L.storm)]);
 S.forEach(s=>{if(s.map>7&&s.st!==sBrief)s.map=s.st===sFaq?8:9});
 
 /* the projects of the billboard: the real ones that carry the kind of work that was picked, then the open edition */
@@ -101,10 +102,18 @@ const pics=new Map(),pic=src=>{if(!pics.has(src)){const im=new Image(),p={im,tex
 const kind=t=>wall.F.find(f=>f[0]===t)[1];
 const fill=()=>{const k=wall.now(),set=wall.W.filter(w=>!w.c&&(!k||w.tags.split(" ").includes(k))),n=set.length;pjs.innerHTML="";
 reel.beats=set.map((w,i)=>{const p=w.pic&&w.pic[k],bg=ROOMS[w.no]||"#dcd6cb",out=w.own?"":' target="_blank" rel="noopener"',go=w.own?w.go||"See how we made it":"Visit the site",e=make("article","pj",`<p class="lab"><b>1/1</b><span>No. ${w.no}</span></p><h3>${esc(w.n)}</h3><p class="say">${esc(w.h)}</p><p class="d">${esc(w.d)}</p><div class="acts"><a class="btn" href="${w.href}"${out}><i>${w.own?"→":"↗"}</i>${esc(go)}</a><span class="kinds">${w.tags.split(" ").map(kind).join(" / ")}</span></div>`);e.setAttribute("aria-label",`${w.n}, edition ${w.no}, ${i+1} of ${n}`);pjs.append(e);
-return beat(paint(bg),roomLook(bg),[...fx([$(".lab",e)]),rl($("h3",e),1),...fx([$(".say",e),$(".d",e),$(".acts",e)],3)],{hold:.2,tr:.62,pj:e,w,pic:p?`work/wall/${p[0]}.jpg?v=7`:w.img,vid:p?"":w.vid,from:+w.from||0,href:w.href,own:w.own,go,at:i+1,n,flight:.3})});
+return beat(paint(bg),roomLook(bg),[...fx([$(".lab",e)]),rl($("h3",e),1),...fx([$(".say",e),$(".d",e),$(".acts",e)],3)],{tr:1.2,pj:e,w,pic:p?`work/wall/${p[0]}.jpg?v=7`:w.img,vid:p?"":w.vid,from:+w.from||0,href:w.href,own:w.own,go,at:i+1,n,flight:.3})});
 const f=wall.F.find(x=>x[0]===k),e=make("article","pj",`<p class="lab"><b>1/1</b><span>No. ${String(wall.W.length+1).padStart(3,"0")}</span></p><h3>This edition is open.</h3><p class="say">${f?esc(f[4]):"The next one of one could be yours."}</p><div class="acts"><a class="btn" href="#brief"><i>→</i>Start your brief</a></div>`);pjs.append(e);$(".btn",e).addEventListener("click",()=>$("#nxb").dispatchEvent(new Event("click")));
-reel.beats.push(beat(ROOM.red,L.hero,[...fx([$(".lab",e)]),rl($("h3",e),1),...fx([$(".say",e),$(".acts",e)],3)],{hold:.2,pj:e,yours:1,href:"#brief",own:1,go:"Start your brief",at:n+1,n,flight:.3}));
+reel.beats.push(beat(ROOM.red,L.hero,[...fx([$(".lab",e)]),rl($("h3",e),1),...fx([$(".say",e),$(".acts",e)],3)],{pj:e,yours:1,href:"#brief",own:1,go:"Start your brief",at:n+1,n,flight:.3}));
 con.off=!$$("#con .shot").some(c=>!c.hidden)};
+
+/* ---------- THE WORK: as large as the screen allows. Beside the words on a wide screen, over them on a narrow one. Never more than a sliver of a picture is cut ---------- */
+const work=()=>{const c=ch(sReel),cs=getComputedStyle(root),nav=parseFloat(cs.getPropertyValue("--nav")),foot=parseFloat(cs.getPropertyValue("--foot")),pad=$(".hud .lab").getBoundingClientRect().left,H=vh-nav-foot,wide=vw>820&&vw/vh>1.5,v=(k,n)=>c.style.setProperty(k,Math.round(n)+"px");let w,h;
+c.classList.toggle("beside",wide);c.classList.toggle("band",!wide&&vw>820);
+if(wide){const tw=clamp(vw*.21,280,420);w=Math.min(H*1.6,vw-pad-tw-32);h=Math.min(H,w/1.42);v("--tw",vw-w-pad-32)}
+else{v("--tw",vw-pad*2);w=vw;h=clamp(H-Math.max(...[...pjs.children].map(e=>e.offsetHeight))-(vw>820?24:30),w/2,w/1.28)}
+const x=vw-w,y=nav+(wide?(H-h)/2:0);v("--px",x);v("--py",y);v("--pw",w);v("--ph",h);
+board.r={x:x+w/2,y:y+h/2,w,h};const fh=vw/H>1.05?H:Math.min(H,vw*1.1);board.f={x:vw/2,y:nav+fh/2,w:vw,h:fh}};
 
 /* ---------- LAYOUT: where every stop sits on the scroll ---------- */
 let B=[],end=0;
@@ -114,16 +123,16 @@ if(wide||re)for(const e of lines.keys())if(e.isConnected)split(e);
 B=[];let y=0;S.forEach((s,i)=>{s.y=y;const c=s.ch,cs=getComputedStyle(c),room_=c.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),kids=[...c.children].filter(e=>getComputedStyle(e).position!=="absolute"&&e.offsetHeight),tall=kids.reduce((a,e)=>a+e.offsetHeight,0);s.pan=s.st===sReel?0:Math.max(0,Math.ceil(tall-room_-2));c.classList.toggle("tall",s.pan>0);s.kids=kids;s.box=place(s.obj);
 if(s.off){s.st.style.height="0px";return}
 s.beats.forEach((b,j)=>{b.s=s;b.step=j;b.i=B.length;b.y0=y;const last=j===s.beats.length-1;b.y1=y+Math.round(b.hold*LH)+(last?s.pan:0);B.push(b);y=b.y1+Math.round(b.tr*LH)});
-if(i===S.length-1){const b=B[B.length-1];b.y1=b.y0+s.pan;y=b.y1+LH}s.st.style.height=y-s.y+"px"});end=B[B.length-1].y1;board.r=place(scrn)};
+if(i===S.length-1){const b=B[B.length-1];b.y1=b.y0+s.pan;y=b.y1+LH}s.st.style.height=y-s.y+"px"});end=B[B.length-1].y1;work()};
 
 /* ---------- STATE ---------- */
-let Y=scrollY,go=null,now=null,part=new Set(),on=null,hudRoom=null,t0=0,drift=0,dir=1;const mouse={x:-9,y:-9,t:-9e9,k:0},P3={x:0,y:0,k:0},rings=[];
-const board={r:null,V:null,vm:0,vid:null,vb:null,since:0,rx:0,ry:0};
+let Y=scrollY,V=0,go=null,now=null,part=new Set(),on=null,hudRoom=null,t0=0,drift=0,dir=1;const mouse={x:-9,y:-9,t:-9e9,k:0},P3={x:0,y:0,k:0},rings=[];
+const board={r:null,V:null,vm:0,vid:null,vb:null,since:0};
 const find=y=>{for(let i=0;i<B.length;i++){if(y<=B[i].y1)return {a:B[i],b:B[i],p:0};if(B[i+1]&&y<B[i+1].y0)return {a:B[i],b:B[i+1],p:(y-B[i].y1)/(B[i+1].y0-B[i].y1)}}const l=B[B.length-1];return {a:l,b:l,p:0}};
-const turn=(el,v)=>{if(!el||el._v===v)return;el._v=v;const o=el.firstChild,n=make("span");n.textContent=v;el.append(n);if(o){n.style.transform="translateY(0)";const a=el.scrollHeight;n.animate([{transform:"translateY(0)"},{transform:"translateY(-100%)"}],{duration:420,easing:"cubic-bezier(.6,0,.1,1)"});o.animate([{transform:"translateY(0)"},{transform:"translateY(-100%)"}],{duration:420,easing:"cubic-bezier(.6,0,.1,1)"}).finished.then(()=>o.remove()).catch(()=>o.remove())}};
+const turn=(el,v)=>{if(el._v===v)return;el._v=v;while(el.children.length>1)el.firstChild.remove();const o=el.firstChild,n=make("span");n.textContent=v;el.append(n);if(!o)return;const k={duration:620,easing:"cubic-bezier(.6,0,.1,1)"};n.animate([{transform:"translateY(0)"},{transform:"translateY(-100%)"}],k);o.animate([{transform:"translateY(0)"},{transform:"translateY(-100%)"}],k).onfinish=()=>o.remove()};
 const hud=make("div","hud",'<div class="lab roll"></div><div class="map10" role="navigation" aria-label="The page"></div><div class="rt"><div class="lab roll"></div></div>');document.body.append(hud);const [hl,hr]=$$(".roll",hud),map=$(".map10",hud);
 ["Start","What we believe","The risk","The rules","The work","Concepts","Ways to work","Process","Start your brief","Make trouble"].forEach((n,i)=>{const s=S.find(s=>s.map===i),a=make("a",i>3&&i<7?"n":"","<i></i>");a.href="#"+s.st.id;a.dataset.n=n;a.setAttribute("aria-label",n);map.append(a)});
-const ticks=[...map.children],mot=$("#mot");(matchMedia("(max-width:820px)").matches?$("footer .wrap"):$(".rt",hud)).append(mot);
+const ticks=[...map.children],mot=$("#mot");(matchMedia("(max-width:820px)").matches?$(".ef"):$(".rt",hud)).append(mot);
 
 const colors=r=>{if(hudRoom===r)return;hudRoom=r;const s=root.style;s.setProperty("--room",r.bg);s.setProperty("--hud",r.hud);s.setProperty("--hi",r.hi);s.setProperty("--go",r.go);s.setProperty("--goi",r.goi)};
 const stage=(b)=>{/* which module is on, and which of its pieces */
@@ -136,34 +145,38 @@ if(b&&b.pj){for(const x of pjs.children)x.classList.toggle("cur_",x===b.pj);scrn
 /* the picture on a side of the billboard. Until it is here the slats carry the color of the room */
 const face=b=>{if(!b||!b.pj)return null;if(b.yours){if(!b.tex)b.tex=face.y||(face.y=G3.texture(yours()));return b.tex}const p=pic(b.pic);if(p.ok&&!p.tex)p.tex=G3.texture(p.im);return p.tex||(b.blank||(b.blank=G3.flat("#"+shade(b.room.bg,light(b.room.bg)>.2?-.12:.1).map(v=>Math.round(v*255).toString(16).padStart(2,"0")).join(""))))};
 const saver=navigator.connection&&navigator.connection.saveData;
-const film=(b,rest,t)=>{/* the film starts after a beat of rest, in the same slats. Some films start outside and go in, and then repeat from the door */
-const v=board.vid;if(rest&&b.vid&&!saver&&board.vb!==b){if(!board.since){board.since=t;return}if(t-board.since<900)return;board.vb=b;board.vm=0;board.ready=false;if(v){v.pause();v.removeAttribute("src");v.load()}
+const film=(b,rest,t,keep)=>{/* the film starts after a beat of rest, in the same slats. Some films start outside and go in, and then repeat from the door */
+const v=board.vid;if(rest&&b.vid&&!saver&&board.vb!==b){if(!board.since){board.since=t;return}if(t-board.since<1100)return;board.vb=b;board.vm=0;board.ready=false;if(v){v.pause();v.removeAttribute("src");v.load()}
 const n=board.vid=make("video");n.muted=true;n.playsInline=true;n.loop=!b.from;n.preload="auto";n.src=b.vid;if(b.from)n.addEventListener("ended",()=>{n.currentTime=b.from;n.play().catch(()=>{})});n.addEventListener("playing",()=>board.ready=true);n.play().catch(()=>{});return}
-if(!rest)board.since=0;if(!v||!board.vb)return;if(rest&&b===board.vb){if(v.paused&&board.ready)v.play().catch(()=>{})}else if(!v.paused)v.pause()};
+if(!rest)board.since=0;if(!v||!board.vb)return;if(keep&&b===board.vb){if(v.paused&&board.ready)v.play().catch(()=>{})}else if(!v.paused)v.pause()};
 
 const putBox=(s,lk,t)=>{const o={look:lk,x:0,y:0,z:0,s:1,ry:lk.ry||0,rx:lk.rx||0};const q=P3.k;
 o.ry+=(lk.turn?t*lk.turn*2.2:0)+(lk.spin?Math.sin(t*.55)*lk.spin:0)+P3.x*.16*(lk.tilt||0)*(.4+.6*q)+drift*(lk.box?.5:0);o.rx+=-P3.y*.3*(lk.tilt||0)*(.4+.6*q)+(lk.spin?Math.cos(t*.43)*lk.spin*.25:0);
 if(lk.box&&s&&s.box){const r=s.box,sc=Math.min(r.h/2/U/(lk.h||1),r.w/2/U/(lk.w||1))*(lk.pad||.94);o.x=(r.x-vw/2)/U;o.y=-(r.y-(s.panY||0)-vh/2)/U+(lk.bob?Math.sin(t*1.1)*lk.bob:0);o.s=sc}else if(lk.form==="sheet")o.z=-.25;if(lk.fit)o.s=Math.min(1,vw/vh*.72);return o};
 
+/* The page follows the scroll the way a heavy thing follows a light push: it starts soft, it never rushes, it stops soft. Inside a module that is taller than the screen it stays close to the finger */
+const follow=(raw,dt)=>{if(go){V=0;return}const c=find(Y),read=c.a===c.b&&c.a.s.pan>0&&raw>=c.a.y0&&raw<=c.a.y1,st=read?.07:.36,max=read?1e6:Math.max(LH*1.05,Math.abs(raw-Y)/2),q=2/st,x=q*dt,e=1/(1+x+.48*x*x+.235*x*x*x),d=clamp(Y-raw,-max*st,max*st),to=Y-d,m=(V+q*d)*dt;V=(V-q*m)*e;Y=to+(d+m)*e;if(Math.abs(raw-Y)<.5&&Math.abs(V)<12){Y=raw;V=0}};
+
 const roomMid=(a,b,p)=>a.rgb.map((v,i)=>lerp(v,b.rgb[i],p));
 const frame=(ms,dt)=>{
-const t=ms/1000,raw=scrollY,k=1-Math.pow(coarse?1e-5:6e-4,dt);const py=Y;Y+=(raw-Y)*k;if(Math.abs(raw-Y)<.3)Y=raw;drift=lerp(drift,clamp((Y-py)/vh/Math.max(dt,.004)*.16,-.5,.5),.1);
+const t=ms/1000,py=Y;follow(aim(),dt);drift=lerp(drift,clamp((Y-py)/vh/Math.max(dt,.004)*.16,-.5,.5),.1);
 let a,b,p;if(go){go.t+=dt/go.d;if(go.t>=1){const f=go;go=null;Y=scrollY;({a,b,p}=find(Y));f.done&&f.done()}else{a=go.a;b=go.b;p=go.t}}if(!a)({a,b,p}=find(Y));
 /* the words leave first, the bars travel, and the words of the next module arrive */
-const same=a.s===b.s&&!a.pj,lo=same?.3:.2,hi=a.dive?.72:b.pj&&a.pj?.55:.6;stage(a.i<0&&p<=hi?null:p===0?a:p<lo?a:p>hi?b:null);
+const same=a.s===b.s&&!a.pj,lo=a.pj?.05:same?.2:.13,hi=a.dive?.7:b.pj?.76:same?.5:.54;stage(a.i<0&&p<=hi?null:p===0?a:p<lo?a:p>hi?b:null);
 if(a!==b||!colors.set){colors.set=1;colors(p>(a.dive?.3:.52)?b.room:a.room)}else colors(a.room);
 for(const s of new Set([a.s,b.s])){const q=s.pan?clamp(Y-s.beats[s.beats.length-1].y0-(s.beats.length>1?0:0),0,s.pan):0;if(s.panY!==q){s.panY=q;s.kids.forEach(e=>e.style.transform=q?`translateY(${-q.toFixed(1)}px)`:"")}}
 /* pointer: the grain follows a little late. With no pointer, something still walks through it */
 const live=ms-mouse.t<2600,ax=live?(mouse.x-vw/2)/U:Math.sin(t*.37)*vw/vh*.72,ay=live?-(mouse.y-vh/2)/U:Math.sin(t*.53+1)*.62,pk=1-Math.pow(live?2e-6:.12,dt);P3.x+=(ax-P3.x)*pk;P3.y+=(ay-P3.y)*pk;P3.k=lerp(P3.k,live?1:0,.06);
 for(const r of rings)r.t+=dt;while(rings.length&&rings[0].t>2.2)rings.shift();const R=new Float32Array(12);for(let i=0;i<3;i++){const r=rings[rings.length-1-i];R.set(r?[r.x,r.y,r.t,r.p*(1-r.t/2.2)]:[9,9,9,0],i*4)}
-const s={t,p,a:putBox(a.s,a.look,t),b:putBox(b.s,b.look,t),pointer:[P3.x,P3.y,coarse&&!live?.75:lerp(.8,1,P3.k)],rings:R,roomA:a.room.rgb,roomB:b.room.rgb,roomP:a.room.bg===b.room.bg?0:span(p,.12,.88),flight:a.flight&&b.flight?a.flight:a.look.form===b.look.form&&a.look.form==="sheet"?.25:b.flight&&!b.pj?1.5:.9,sizeA:1,dive:0};
+const s={t,p,a:putBox(a.s,a.look,t),b:putBox(b.s,b.look,t),pointer:[P3.x,P3.y,coarse&&!live?.75:lerp(.8,1,P3.k)],rings:R,roomA:a.room.rgb,roomB:b.room.rgb,roomP:a.room.bg===b.room.bg?0:span(p,.12,.88),flight:a.flight&&b.flight?a.flight:a.look.form===b.look.form&&a.look.form==="sheet"?.25:b.flight&&!b.pj?1:.6,sizeA:1,dive:0};
 if(a.dive&&b!==a){if(p<.6){s.dive=p/.6;s.p=0;s.roomP=0}else{s.p=(p-.6)/.4;s.sizeA=0;s.roomA=b.room.rgb;s.roomP=0}if(!go||go.a===a)s.a.x*=1}
 s.a.bg=s.b.bg=null;const mid=roomMid(a.room,b.room,s.roomP);s.a.bg=s.b.bg=a.look.fog||b.look.fog?mid:mid;
 /* billboard */
-const A=face(a),Bb=face(b),rest=p===0&&!!a.pj&&!go;film(a,rest,ms);
-if((A||Bb)&&board.r){const r=board.r,w=r.w/U,h=r.h/U;const op=A&&Bb?1:A?1-span(p,0,.6):span(p,.38,1);const hasV=board.vid&&board.vb===a&&board.ready&&board.vid.readyState>1;if(hasV&&(!board.vid.paused||!board.V)){board.V=G3.texture(board.vid,board.V,true)}
-board.vm=hasV?a.from?1:Math.min(1,board.vm+dt/1.15):0;let q=A&&Bb&&a!==b?span(p,.06,.94):0;const turning=hasV&&a===b&&board.vm<1;if(turning)q=board.vm;board.ry=lerp(board.ry,P3.x/(vw/vh)*.13*P3.k,.08);board.rx=lerp(board.rx,-P3.y*.09*P3.k,.08);
-s.board={A:A||Bb,B:turning?board.V:Bb||A,V:hasV&&A&&!turning?board.V:null,vm:1,x:(r.x-vw/2)/U,y:-(r.y-vh/2)/U,w,h,q,open:op,n:vw<821?10:14,ry:board.ry-.1,rx:board.rx};
+const A=face(a),Bb=face(b),rest=p===0&&!!a.pj&&!go;film(a,rest,ms,!!a.pj&&!go&&p<.5);
+if((A||Bb)&&board.r){/* between 2 projects the picture takes the whole screen, and then makes room for the words */
+const g=a===b?0:(A?soft(span(p,0,.34)):1)*(Bb?1-soft(span(p,.52,.87)):1),f=board.f,r0=board.r,r={x:lerp(r0.x,f.x,g),y:lerp(r0.y,f.y,g),w:lerp(r0.w,f.w,g),h:lerp(r0.h,f.h,g)},w=r.w/U,h=r.h/U;const op=A&&Bb?1:A?1-span(p,.3,.85):span(p,.16,.74);const hasV=board.vid&&board.vb===a&&board.ready&&board.vid.readyState>1;if(hasV&&(!board.vid.paused||!board.V)){board.V=G3.texture(board.vid,board.V,true)}
+board.vm=hasV?Math.min(1,board.vm+dt/1.2):0;const q=A&&Bb&&a!==b?span(p,.16,.84):0;board.sy=lerp(board.sy||0,P3.y*P3.k,.06);board.sx=lerp(board.sx||0,P3.x/(vw/vh)*P3.k,.06);
+s.board={A:A||Bb,B:Bb||A,V:hasV&&A?board.V:null,vm:soft(board.vm),x:(r.x-vw/2)/U,y:-(r.y-vh/2)/U,w,h,q,open:op,n:vw<821?9:14,ry:0,rx:0,sx:board.sx*.8,sy:board.sy*.8};
 if(a.pj&&p<.5||b.pj){const i=(p<.5?a:b).i;for(const d of [1,2,-1]){const n=B[i+d];n&&n.pj&&n.pic&&pic(n.pic)}}}
 G3.draw(s)};
 
@@ -172,22 +185,29 @@ let last=0,slow=0,n=0;const size=()=>{G3.resize(vw,vh,dpr);cv.style.height=vh+"p
 
 /* ---------- SCROLL ---------- */
 /* when the scroll stops between 2 modules, the page finishes the move */
-let idle=0,auto=null,touching=false,ly=scrollY,sdir=1;
-const halt=()=>{auto=null;idle=performance.now()};
-addEventListener("scroll",()=>{const y=scrollY;if(y!==ly&&!auto){sdir=y>ly?1:-1;idle=performance.now()}ly=y},{passive:true});
+let idle=0,touching=false,ly=scrollY,sdir=1;const put=y=>{scrollTo(0,y);ly=scrollY};
+const halt=()=>{idle=performance.now()};
+/* 1 push of the wheel, the trackpad or the finger brings 1 module, however hard it is. The rest of its momentum is let go. Push again, or keep pushing, and the next one comes */
+let lim=null,ldir=0,from=0,free=false,wheel=0,wlast=0,wsum=0,peak=0,push0=0;
+const aim=()=>lim==null?scrollY:(ldir>0?scrollY>=lim:scrollY<=lim)||!finger&&!free&&Math.abs(scrollY-from)>LH*.045?lim:scrollY;
+const reach=(y,d)=>{const {a,b}=find(y);if(a!==b)return d>0?b.y0:a.y1;if(d>0)return a.s.pan&&y<a.y1-8?a.y1:B[a.i+1]?B[a.i+1].y0:a.y1;return a.s.pan&&y>a.y0+8?a.y0:B[a.i-1]?B[a.i-1].y1:0};
+let finger=false;const push=d=>{const on_=lim!=null&&ldir===d&&(d>0?Y<lim-4:Y>lim+4),n=reach(on_?lim:Y,d);if(on_&&Math.abs(n-Y)>LH*2.6)return;const c=find(Y);from=on_||c.a!==c.b?-1e9:scrollY;free=c.a===c.b&&c.a.s.pan>0&&n>=c.a.y0&&n<=c.a.y1;lim=n;ldir=d;push0=wheel};
+addEventListener("wheel",e=>{const m=Math.abs(e.deltaY)*(e.deltaMode===1?33:e.deltaMode===2?vh:1),d=Math.sign(e.deltaY),ms=e.timeStamp;if(!d||e.ctrlKey)return;const gap=ms-wheel,was=wlast;wheel=ms;wlast=m;const fresh=lim==null||d!==ldir||gap>260||gap>150&&m>=was*.98||m>wsum*1.7&&m>24&&ms-push0>420;
+if(fresh)push(d);else if(Math.abs(lim-Y)<LH*.16&&m>peak*.6)push(d);wsum=fresh?m:wsum*.8+m*.2;peak=fresh?m:Math.max(peak,m)},{passive:true});
+addEventListener("scroll",()=>{const y=scrollY;if(y!==ly){sdir=y>ly?1:-1;idle=performance.now();if(finger&&(lim==null||ldir!==sdir))push(sdir)}ly=y},{passive:true});
 for(const e of ["wheel","touchstart","keydown"])addEventListener(e,halt,{passive:true});addEventListener("pointerdown",e=>{if(e.clientX>=vw)halt()},{passive:true});
-addEventListener("touchstart",()=>touching=true,{passive:true});for(const e of ["touchend","touchcancel"])addEventListener(e,ev=>{touching=ev.touches.length>0;idle=performance.now()},{passive:true});
-const settle=ms=>{if(auto){const k=clamp((ms-auto.t)/auto.d);scrollTo(0,lerp(auto.a,auto.b,ease(k)));if(k>=1)auto=null;return}if(go||touching||!idle||ms-idle<170)return;idle=0;const {a,b,p}=find(scrollY);if(a===b)return;
-const fwd=sdir>0?p>.1:p>.9,y=fwd?b.y0:a.y1;auto={a:scrollY,b:y,t:ms,d:clamp(Math.abs(y-scrollY)/vh*900,380,820)}};
+addEventListener("touchstart",()=>{if(lim!=null){const y=aim();lim=null;if(Math.abs(y-scrollY)>1)put(y)}finger=touching=true},{passive:true});for(const e of ["keydown","pointerdown"])addEventListener(e,e=>{if(e.pointerType!=="touch"){lim=null;finger=false}},{passive:true});for(const e of ["touchend","touchcancel"])addEventListener(e,ev=>{touching=ev.touches.length>0;idle=performance.now()},{passive:true});
+const settle=ms=>{if(go||touching||!idle||ms-idle<150)return;idle=0;const y=aim();lim=null;finger=false;const {a,b,p}=find(y);if(a===b){if(Math.abs(y-scrollY)>1)put(y);return}
+put((sdir>0?p>.03:p>.97)?b.y0:a.y1)};
 /* a link, a tick of the map or a filter cuts straight to its module */
-const jump=(b,o={})=>{auto=null;idle=0;const c=find(Y),a=o.from||(c.p>.5?c.b:c.a);scrollTo(0,o.y==null?b.y0:o.y);ly=scrollY;if(a===b){Y=scrollY;return}go={a,b,t:0,d:o.d||1.05,done:()=>{Y=scrollY;if(o.focus!==false)b.s.ch.focus({preventScroll:true})}};rings.push({x:0,y:-1.3,t:0,p:.6})};
+const jump=(b,o={})=>{idle=0;lim=null;const c=find(Y),a=o.from||(c.p>.5?c.b:c.a);scrollTo(0,o.y==null?b.y0:o.y);ly=scrollY;V=0;if(a===b){Y=scrollY;return}go={a,b,t:0,d:o.d||1.5,done:()=>{Y=scrollY;if(o.focus!==false)b.s.ch.focus({preventScroll:true})}};rings.push({x:0,y:-1.3,t:0,p:.6})};
 const first=id=>{if(id==="pricing")id="ways";if(id==="wall"||id==="said")id="reel";const s=S.find(s=>s.st.id===id);return s&&(s.off?null:s.beats[0])};
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;const b=first(a.getAttribute("href").slice(1)||"top");if(!b)return;e.preventDefault();if(a.hash!==location.hash)history.pushState(null,"",a.hash==="#top"?location.pathname+location.search:a.hash);jump(b)});
 addEventListener("popstate",()=>{const b=first(location.hash.slice(1)||"top");if(b)requestAnimationFrame(()=>{const c=find(scrollY);Y=scrollY;if(location.hash&&c.a!==b)jump(b,{focus:false})})});
 /* page keys go from stop to stop */
 addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest("input,select,textarea,[contenteditable]"))return;const btn=e.target.closest("button,a,summary"),d=e.key==="PageDown"||e.key==="ArrowRight"&&on===reel||e.key===" "&&!e.shiftKey&&!btn?1:e.key==="PageUp"||e.key==="ArrowLeft"&&on===reel||e.key===" "&&e.shiftKey&&!btn?-1:0;if(!d)return;
-const c=find(scrollY),i=c.a===c.b?c.a.i+d:d>0?c.b.i:c.a.i,b=B[clamp(i,0,B.length-1)];if(c.a.s.pan&&c.a===c.b){const y=scrollY+d*vh*.8;if(d>0?scrollY<c.a.y1-4:scrollY>c.a.y0+4){e.preventDefault();auto={a:scrollY,b:clamp(y,c.a.y0,c.a.y1),t:performance.now(),d:480};return}}
-e.preventDefault();auto={a:scrollY,b:d>0?b.y0:b.y1,t:performance.now(),d:900}});
+const c=find(scrollY),i=c.a===c.b?c.a.i+d:d>0?c.b.i:c.a.i,b=B[clamp(i,0,B.length-1)];if(c.a.s.pan&&c.a===c.b){const y=scrollY+d*vh*.8;if(d>0?scrollY<c.a.y1-4:scrollY>c.a.y0+4){e.preventDefault();put(clamp(y,c.a.y0,c.a.y1));return}}
+e.preventDefault();idle=0;put(d>0?b.y0:b.y1)});
 /* keyboard: the module of the control that gets the focus comes on */
 document.addEventListener("focusin",e=>{const el=e.target,s=S.find(s=>s.ch.contains(el)&&s.ch!==el);if(!s||s.off||!el.matches(":focus-visible"))return;let b=s.beats.find(b=>b.parts.some(p=>p.contains(el)))||s.beats[s.beats.length-1];const cur=go?go.b:find(Y).a;let y=b.y0;
 if(s.pan){const r=el.getBoundingClientRect(),top=r.top+(s.panY||0);y=s.beats[s.beats.length-1].y0+clamp(top-vh*.42,0,s.pan)}
@@ -223,24 +243,9 @@ x.setTransform(d,0,0,d,0,0);x.fillStyle=INK;if(!a)x.fillRect(0,0,W,H);cut(x,W,H,
 {const [a,b]=$$(".end .row");let o=0,sk=0,w=0;const size=()=>w=a.scrollWidth/2;size();new ResizeObserver(size).observe(a);
 jobs.push((ms,dt)=>{if(on&&on.st!==sEnd)return;o+=dt*(70+Math.abs(drift)*900);sk=lerp(sk,drift*-26,.12);const m=((o%w)+w)%w,n=((o*.85)%w+w)%w;a.style.transform=`translate3d(${-m.toFixed(1)}px,0,0) skewX(${sk.toFixed(2)}deg)`;b.style.transform=`translate3d(${(n-w).toFixed(1)}px,0,0) skewX(${(-sk).toFixed(2)}deg)`})}
 
-/* ---------- FOOTER: pull a letter and it goes the other way ---------- */
-{const fm=$("#fm"),T=$$("b",fm).map(e=>({e,x:0,y:0,vx:0,vy:0,r:0,tx:0,ty:0,on:0,up:1.3,uv:0}));let inn=0;fm.parentNode.style.overflow="clip";
-for(const l of T)l.e.addEventListener("pointerdown",e=>{if(e.button)return;e.preventDefault();l.e.setPointerCapture(e.pointerId);l.on=1;l.e.classList.add("on");l.e.style.zIndex=2;const sx=e.clientX,sy=e.clientY;const mv=m=>{l.tx=-(m.clientX-sx)*.9;l.ty=-(m.clientY-sy)*.9},done=()=>{l.on=0;l.tx=l.ty=0;l.e.classList.remove("on");l.e.removeEventListener("pointermove",mv)};l.e.addEventListener("pointermove",mv);for(const k of ["pointerup","pointercancel","lostpointercapture"])l.e.addEventListener(k,done,{once:true})});
-jobs.push((ms,dt)=>{const vis=on&&on.st===sFoot;if(!vis&&!inn)return;if(vis&&!inn)inn=ms;if(!vis)inn=inn<0?inn-dt:-dt;if(inn<-1){inn=0;return}const r=fm.getBoundingClientRect(),near=vis&&fine&&mouse.y>r.top-60&&mouse.y<r.bottom+60,h=vh*.9;
-T.forEach((l,i)=>{const s=Math.min(dt,.03),k=l.on?210:120,c=l.on?22:9;l.vx+=((l.tx-l.x)*k-l.vx*c)*s;l.vy+=((l.ty-l.y)*k-l.vy*c)*s;l.x+=l.vx*s;l.y+=l.vy*s;const at=vis&&ms-inn>Math.abs(i-4.5)*55?0:1.3;l.uv+=((at-l.up)*80-l.uv*14)*s;l.up+=l.uv*s;
-let lean=0;if(near&&!l.on){const d=mouse.x-(l.e.offsetLeft+l.e.offsetWidth/2);lean=Math.exp(-d*d/22000)*-16*Math.sign(d||1)*Math.min(1,Math.abs(d)/60)}l.r=lerp(l.r,lean,.12);
-l.e.style.transform=`translate(${l.x.toFixed(1)}px,${(l.y+l.up*h*(i>=4&&i<=6?-1:1)).toFixed(1)}px) rotate(${(l.x*.06).toFixed(2)}deg) skewX(${l.r.toFixed(2)}deg)`;l.e.style.opacity=l.up>1.15?0:1})})}
-
 /* ---------- POINTER ---------- */
 document.addEventListener("pointermove",e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.t=performance.now()},{passive:true});
 document.addEventListener("pointerdown",e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.t=performance.now();if(e.target.closest("form,details,#fil"))return;rings.push({x:(e.clientX-vw/2)/U,y:-(e.clientY-vh/2)/U,t:0,p:1})},{passive:true});
-if(fine){const c=make("div","cur","<b><em></em></b>"),em=$("em",c);c.setAttribute("aria-hidden","true");document.body.append(c);let x=-50,y=-50,label="";
-const look=el=>{if(!el||!el.closest)return;const scr=el.closest(".scrn,.mini"),hit=el.closest("a,button,summary,label,input,select,textarea,#fm b"),inp=el.closest("input,select,textarea,#fil");let t="";
-if(scr){if(scr===scrn)t=now&&now.go||"";else{const w=wall.W.find(w=>scr.getAttribute("aria-label").startsWith(w.n+","));t=w?w.go||"See how we made it":""}}
-if(t!==label){label=t;if(t){em.textContent=t;c.style.setProperty("--lw",Math.ceil(em.offsetWidth+46)+"px")}}
-c.classList.toggle("tag",!!t);c.classList.toggle("flip",!t&&!!hit);c.classList.toggle("on",!inp);c.style.setProperty("--cc",el.closest(".btn,.go,.tune button,#fm b")&&!el.closest(".btn.k,.pj .btn")?INK:hudRoom===ROOM.red||hudRoom&&!Object.values(ROOM).includes(hudRoom)?hudRoom.hud:RED)};
-let lt=0;document.addEventListener("pointermove",e=>{if(e.pointerType!=="touch")look(e.target)},{passive:true});document.addEventListener("pointerleave",()=>c.classList.remove("on"));
-jobs.push((ms,dt)=>{if(mouse.x<0)return;if(ms-lt>160){lt=ms;look(document.elementFromPoint(mouse.x,mouse.y))}const k=1-Math.pow(.72,dt*60),tx=mouse.x+(label?0:13),ty=mouse.y+(label?34:13);if(x<0){x=tx;y=ty}x+=(tx-x)*k;y+=(ty-y)*k;c.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`})}
 {const f0=frame;jobs.unshift(f0)}
 
 /* ---------- GO ---------- */
@@ -250,7 +255,7 @@ fill();fit(true);rotator();
 let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{const c=find(Y),y=Y-c.a.y0;fit();scrollTo(0,c.a===c.b?clamp(c.a.y0+y,c.a.y0,c.a.y1):c.b.y0);Y=scrollY},120)});
 new ResizeObserver(()=>{const o=S.map(s=>s.pan).join();const c=find(Y),k=Y-c.a.y0;layout();if(o!==S.map(s=>s.pan).join()&&c.a===c.b){scrollTo(0,c.a.y0+k);Y=scrollY}}).observe($("#brief .bgrid"));$$("#faq details").forEach(d=>d.addEventListener("toggle",()=>setTimeout(layout,480)));
 const loop=ms=>{if(lost)return;const dt=Math.min((ms-last)/1000||.016,.05),d=ms-last;last=ms;if(++n>40&&d<250){slow=lerp(slow||d,d,.05);if(slow>25&&dpr>1&&n>90){dpr=Math.max(1,dpr-.35);n=0;slow=0;size()}}try{settle(ms);for(const j of jobs)j(ms,dt)}catch(e){console.error(e);lost=true;calm();scrollTo(0,0);return}requestAnimationFrame(loop)};
-window.__ct={B:()=>B,S,jump,find,frame,get Y(){return Y},set Y(v){Y=v},state:()=>({go:!!go,auto:!!auto,on:on&&on.st.id,dpr}),still(ms){for(const j of jobs)j(ms,.016)}};
+window.__ct={B:()=>B,S,jump,find,frame,get Y(){return Y},set Y(v){Y=v;V=0},state:()=>({go:!!go,auto:Y!==aim(),on:on&&on.st.id,dpr}),still(ms){for(const j of jobs)j(ms,.016)}};
 const begin=()=>{fit(true);if("scrollRestoration" in history&&!location.hash&&!new URLSearchParams(location.search).get("work"))Y=scrollY;
 const b=location.hash.length>1?first(location.hash.slice(1)):wall.now()?reel.beats[0]:null;if(b){scrollTo(0,b.y0);Y=scrollY}
 /* the first visit opens with the mark. Its bars fly apart and become the grain */
