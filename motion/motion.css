@@ -47,7 +47,7 @@
 .mo body{background:var(--room)}
 #field{display:none}.mo #field{display:block;position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;z-index:0;pointer-events:none}
 .mo .st{position:relative}
-.mo .ch{position:fixed;inset:0;height:100vh;height:100svh;z-index:1;margin:0;padding:var(--nav) var(--pad) var(--foot);background:none;display:flex;flex-direction:column;justify-content:safe center;overflow:clip;pointer-events:none;color:var(--c,var(--ink));border:0;outline:none;opacity:0;transition:opacity 0s .62s}
+.mo .ch{position:fixed;inset:0;height:100vh;height:100svh;z-index:1;margin:0;padding:var(--nav) var(--pad) var(--foot);background:none;display:flex;flex-direction:column;justify-content:safe center;overflow:clip;pointer-events:none;color:var(--c,var(--ink));border:0;outline:none;opacity:0;transition:opacity .46s ease .12s}
 .mo .ch.on{z-index:2;opacity:1;transition:none}.mo .ch.on>*{pointer-events:auto}.mo .ch.tall{justify-content:flex-start;clip-path:inset(calc(var(--nav) - 8px) 0 var(--foot) 0)}
 .mo .ch:not(.on) *{pointer-events:none!important}
 .mo .ch>.wrap{width:100%;flex:none}.mo .sec,.mo .hero .top,.mo .next,.mo #grid{display:none}
@@ -113,7 +113,7 @@
 .mo #wall{display:none}
 
 /* the work: the picture touches the edge of the screen. motion.js measures it (--px --py --pw --ph) and the column of the words (--tw) */
-.mo .reel{display:block;padding:0;--c:var(--hud);transition:color .5s,opacity 0s .62s}.mo .reel.on{transition:color .5s}
+.mo .reel{display:block;padding:0;--c:var(--hud);transition:color .5s,opacity .46s ease .12s}.mo .reel.on{transition:color .5s}
 .mo .reel .duo{display:block;position:absolute;inset:0;max-width:none;margin:0;pointer-events:none}.mo .reel.on .duo>*{pointer-events:auto}
 .mo .reel .scrn{display:block;position:absolute;left:var(--px);top:var(--py);width:var(--pw);height:var(--ph);cursor:pointer}.reel .scrn:focus-visible{outline:4px solid var(--hud);outline-offset:-8px}
 .pjs{position:absolute;left:var(--pad);width:var(--tw);display:grid}.pj{grid-area:1/1;visibility:hidden;transition:visibility 0s .6s}.pj.cur_{visibility:visible;transition:none}

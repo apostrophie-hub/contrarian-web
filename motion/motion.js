@@ -81,10 +81,10 @@ const rl=(e,k=0)=>{e.classList.add("rl");e.style.setProperty("--q",k);lines.set(
 
 /* ---------- BEATS: one stop of the scroll. A module has one or more ---------- */
 /* hold: how far the scroll goes before a stop lets go. tr: how far it goes to the next one. Both in screen heights */
-const beat=(room,look,parts=[],o={})=>({room,look,parts,hold:.04,tr:1.2,...o});
+const beat=(room,look,parts=[],o={})=>({room,look,parts,hold:.02,tr:1.2,...o});
 const S=[];const add=(st,map,lab,all,beats,o={})=>{const s={st,ch:ch(st),map,lab,all,beats,pan:0,...o};s.ch.tabIndex=-1;S.push(s);return s};
-add(sTop,0,["Independent design collective","Scroll"],[...fx($$("h1",sTop),3),...fx($$(".hsub,.cta",sTop),5),...fx($$(".stats>div",sTop),8),$(".wm",sTop).parentNode],[beat(ROOM.red,L.hero)]);
-{const [a,b]=$$(".big>span",sWhy);add(sWhy,1,["01 / What we believe","So why you, Contrarian?"],fx([$("#pbh"),...$$(".pb li",sWhy)],6),[beat(ROOM.ink,L.avg,[rl(a)]),beat(ROOM.ink,L.odd,[rl(b)],{dive:1,tr:1.6})])}
+add(sTop,0,["Independent design collective","Scroll"],[...fx($$("h1",sTop),3),...fx($$(".hsub,.cta",sTop),5),...fx([$(".stats",sTop)],6),...fx($$(".stats>div",sTop),8),$(".wm",sTop).parentNode],[beat(ROOM.red,L.hero)]);
+{const [a,b]=$$(".big>span",sWhy);add(sWhy,1,["01 / What we believe","So why you, Contrarian?"],fx([$(".pb .wrap",sWhy),$("#pbh"),...$$(".pb li",sWhy)],5),[beat(ROOM.ink,L.avg,[rl(a)]),beat(ROOM.ink,L.odd,[rl(b)],{dive:1,tr:1.6})])}
 {const [a,b]=$$(".lede>span",sRisk);add(sRisk,2,["01 / What we believe","So why you, Contrarian?"],[],[beat(ROOM.red,L.wall,[rl(a)]),beat(ROOM.red,L.burst,[rl(b)],{flight:.7})],{obj:$(".obj",sRisk)})}
 add(sRules,3,["01 / What we believe","So why you, Contrarian?"],[],$$(".rules>div",sRules).map((d,i)=>beat(ROOM.ink,[L.one,L.fast,L.paper,L.cube][i],[...fx([$("b",d)]),rl($("h3",d),1),...fx([$("p",d)],5)],{tr:1.05})),{obj:$(".obj",sRules)});
 add(sWork,4,["02 / The work","Prove it"],[rl($("h2",sWork)),...fx([$(".whead p",sWork),...$$("#fil button",sWork)],2)],[beat(ROOM.paper,L.quiet)]);
@@ -159,10 +159,10 @@ const follow=(raw,dt)=>{if(go){V=0;return}const c=find(Y),read=c.a===c.b&&c.a.s.
 
 const roomMid=(a,b,p)=>a.rgb.map((v,i)=>lerp(v,b.rgb[i],p));
 const frame=(ms,dt)=>{
-const t=ms/1000,py=Y;follow(aim(),dt);drift=lerp(drift,clamp((Y-py)/vh/Math.max(dt,.004)*.16,-.5,.5),.1);
+const t=ms/1000,py=Y;pace=lerp(pace,clamp(dt*1000,8,120),.15);follow(aim(),dt);drift=lerp(drift,clamp((Y-py)/vh/Math.max(dt,.004)*.16,-.5,.5),.1);
 let a,b,p;if(go){go.t+=dt/go.d;if(go.t>=1){const f=go;go=null;Y=scrollY;({a,b,p}=find(Y));f.done&&f.done()}else{a=go.a;b=go.b;p=go.t}}if(!a)({a,b,p}=find(Y));
 /* the words leave first, the bars travel, and the words of the next module arrive */
-const same=a.s===b.s&&!a.pj,lo=a.pj?.05:same?.2:.13,hi=a.dive?.7:b.pj?.76:same?.5:.54;stage(a.i<0&&p<=hi?null:p===0?a:p<lo?a:p>hi?b:null);
+const same=a.s===b.s&&!a.pj,lo=a.pj?.04:same?.12:.05,hi=a.dive?.7:b.pj?.76:same?.5:.54;stage(a.i<0&&p<=hi?null:p===0?a:p<lo?a:p>hi?b:null);
 if(a!==b||!colors.set){colors.set=1;colors(p>(a.dive?.3:.52)?b.room:a.room)}else colors(a.room);
 for(const s of new Set([a.s,b.s])){const q=s.pan?clamp(Y-s.beats[s.beats.length-1].y0-(s.beats.length>1?0:0),0,s.pan):0;if(s.panY!==q){s.panY=q;s.kids.forEach(e=>e.style.transform=q?`translateY(${-q.toFixed(1)}px)`:"")}}
 /* pointer: the grain follows a little late. With no pointer, something still walks through it */
@@ -188,11 +188,12 @@ let last=0,slow=0,n=0;const size=()=>{G3.resize(vw,vh,dpr);cv.style.height=vh+"p
 let idle=0,touching=false,ly=scrollY,sdir=1;const put=y=>{scrollTo(0,y);ly=scrollY};
 const halt=()=>{idle=performance.now()};
 /* 1 push of the wheel, the trackpad or the finger brings 1 module, however hard it is. The rest of its momentum is let go. Push again, or keep pushing, and the next one comes */
+let pace=16;/* ms for one picture: a slow computer sends the wheel in lumps, and a lump is not a new push */
 let lim=null,ldir=0,from=0,free=false,wheel=0,wlast=0,wsum=0,peak=0,push0=0;
 const aim=()=>lim==null?scrollY:(ldir>0?scrollY>=lim:scrollY<=lim)||!finger&&!free&&Math.abs(scrollY-from)>LH*.045?lim:scrollY;
 const reach=(y,d)=>{const {a,b}=find(y);if(a!==b)return d>0?b.y0:a.y1;if(d>0)return a.s.pan&&y<a.y1-8?a.y1:B[a.i+1]?B[a.i+1].y0:a.y1;return a.s.pan&&y>a.y0+8?a.y0:B[a.i-1]?B[a.i-1].y1:0};
 let finger=false;const push=d=>{const on_=lim!=null&&ldir===d&&(d>0?Y<lim-4:Y>lim+4),n=reach(on_?lim:Y,d);if(on_&&Math.abs(n-Y)>LH*2.6)return;const c=find(Y);from=on_||c.a!==c.b?-1e9:scrollY;free=c.a===c.b&&c.a.s.pan>0&&n>=c.a.y0&&n<=c.a.y1;lim=n;ldir=d;push0=wheel};
-addEventListener("wheel",e=>{const m=Math.abs(e.deltaY)*(e.deltaMode===1?33:e.deltaMode===2?vh:1),d=Math.sign(e.deltaY),ms=e.timeStamp;if(!d||e.ctrlKey)return;const gap=ms-wheel,was=wlast;wheel=ms;wlast=m;const fresh=lim==null||d!==ldir||gap>260||gap>150&&m>=was*.98||m>wsum*1.7&&m>24&&ms-push0>420;
+addEventListener("wheel",e=>{const m=Math.abs(e.deltaY)*(e.deltaMode===1?33:e.deltaMode===2?vh:1),d=Math.sign(e.deltaY),ms=e.timeStamp;if(!d||e.ctrlKey)return;const gap=ms-wheel,was=wlast;wheel=ms;wlast=m;const fresh=lim==null||d!==ldir||gap>Math.max(260,pace*7)||gap>Math.max(150,pace*5)&&m>=was*.98||m>wsum*1.7&&m>24&&ms-push0>420;
 if(fresh)push(d);else if(Math.abs(lim-Y)<LH*.16&&m>peak*.6)push(d);wsum=fresh?m:wsum*.8+m*.2;peak=fresh?m:Math.max(peak,m)},{passive:true});
 addEventListener("scroll",()=>{const y=scrollY;if(y!==ly){sdir=y>ly?1:-1;idle=performance.now();if(finger&&(lim==null||ldir!==sdir))push(sdir)}ly=y},{passive:true});
 for(const e of ["wheel","touchstart","keydown"])addEventListener(e,halt,{passive:true});addEventListener("pointerdown",e=>{if(e.clientX>=vw)halt()},{passive:true});
